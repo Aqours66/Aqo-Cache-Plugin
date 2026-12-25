@@ -1,0 +1,1689 @@
+# Copyright (C) 2026 Imagint
+# This file is distributed under the GPL-2.0-or-later license.
+msgid ""
+msgstr ""
+"Project-Id-Version: Speedlane Cache 1.18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-29 09:31+0000\n"
+"Language: \n"
+"X-Domain: speedlane-cache\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: includes/class-slc-admin.php:41 includes/class-slc-page-exclude.php:118
+msgid "Speedlane Cache"
+msgstr ""
+
+#: includes/class-slc-admin.php:45
+msgid "Settings"
+msgstr ""
+
+#: includes/class-slc-admin.php:64
+msgid "(safe mode)"
+msgstr ""
+
+#: includes/class-slc-admin.php:72
+msgid "Clear cache"
+msgstr ""
+
+#: includes/class-slc-admin.php:80
+msgid "Clear minified files"
+msgstr ""
+
+#: includes/class-slc-admin.php:89
+msgid "Purge Cloudflare"
+msgstr ""
+
+#: includes/class-slc-admin.php:98
+msgid "Start preload"
+msgstr ""
+
+#: includes/class-slc-admin.php:106
+msgid "Turn safe mode off"
+msgstr ""
+
+#: includes/class-slc-admin.php:106
+msgid "Turn safe mode on (all optimizations off)"
+msgstr ""
+
+#: includes/class-slc-admin.php:116
+msgid "Clear this page"
+msgstr ""
+
+#: includes/class-slc-admin.php:125
+msgid "Refresh this page"
+msgstr ""
+
+#: includes/class-slc-admin.php:127
+msgid "Delete the cached copy of this page and build it again now"
+msgstr ""
+
+#: includes/class-slc-admin.php:141
+msgid "Settings saved. Cache cleared."
+msgstr ""
+
+#: includes/class-slc-admin.php:142
+msgid "All cache cleared."
+msgstr ""
+
+#: includes/class-slc-admin.php:143
+msgid "Cached pages cleared. Minified files were kept."
+msgstr ""
+
+#: includes/class-slc-admin.php:144
+msgid "Minified files and cached pages cleared."
+msgstr ""
+
+#: includes/class-slc-admin.php:145
+msgid "Cache for this page cleared."
+msgstr ""
+
+#: includes/class-slc-admin.php:146
+msgid "Preload started. Pages are warmed in the background via WP-Cron."
+msgstr ""
+
+#: includes/class-slc-admin.php:147
+msgid ""
+"Safe mode is on. Pages are cached without any optimization. Cache cleared."
+msgstr ""
+
+#: includes/class-slc-admin.php:148
+msgid ""
+"Safe mode is off. Your optimization settings are active again. Cache cleared."
+msgstr ""
+
+#: includes/class-slc-admin.php:149
+msgid "Settings imported."
+msgstr ""
+
+#: includes/class-slc-admin.php:150
+msgid "Import failed: the text is not valid Speedlane settings JSON."
+msgstr ""
+
+#: includes/class-slc-admin.php:151
+msgid ".htaccess rules rewritten."
+msgstr ""
+
+#: includes/class-slc-admin.php:152
+msgid "Settings reset to defaults. Cache cleared."
+msgstr ""
+
+#: includes/class-slc-admin.php:153
+msgid "Database cleanup finished. See the result below."
+msgstr ""
+
+#: includes/class-slc-admin.php:154
+msgid "Scheduled cleanup saved."
+msgstr ""
+
+#: includes/class-slc-admin.php:155
+msgid "Database tables optimized."
+msgstr ""
+
+#: includes/class-slc-admin.php:156
+msgid "Debug logging is on for 24 hours."
+msgstr ""
+
+#: includes/class-slc-admin.php:157
+msgid "Debug logging is off."
+msgstr ""
+
+#: includes/class-slc-admin.php:158
+msgid "Debug log cleared."
+msgstr ""
+
+#: includes/class-slc-admin.php:159
+msgid "Self-test finished. See the result below."
+msgstr ""
+
+#: includes/class-slc-admin.php:160
+msgid "URL check finished. See the result below."
+msgstr ""
+
+#: includes/class-slc-admin.php:161
+msgid "Cloudflare settings saved."
+msgstr ""
+
+#: includes/class-slc-admin.php:162 includes/class-slc-admin.php:163
+msgid "Cloudflare:"
+msgstr ""
+
+#: includes/class-slc-admin.php:164
+msgid "Cloudflare disconnected. The saved token and zone were removed."
+msgstr ""
+
+#: includes/class-slc-admin.php:165
+msgid "This page was refreshed: the cached copy was rebuilt just now."
+msgstr ""
+
+#: includes/class-slc-admin.php:166
+msgid ""
+"The old copy was removed, but the page could not be rebuilt right now (it "
+"may not be cacheable). It is cached again on the next visit."
+msgstr ""
+
+#: includes/class-slc-admin.php:167
+msgid ""
+"This page is never cached (excluded URL, query string, or the page cache is "
+"off), so there is nothing to refresh."
+msgstr ""
+
+#: includes/class-slc-admin.php:477 includes/class-slc-admin.php:627
+msgid "Safe mode"
+msgstr ""
+
+#: includes/class-slc-admin.php:477
+msgid ""
+"Troubleshooting switch. Turns off every optimization (minify, combine, defer/"
+"delay JS, critical CSS, lazy load, font and connection hints, Extras) but "
+"keeps the page cache, preload, browser cache and GZIP. Your other settings "
+"are not changed. Use it to find out whether a problem comes from an "
+"optimization, then turn it off again. WebP/AVIF images are not affected."
+msgstr ""
+
+#: includes/class-slc-admin.php:478 includes/class-slc-admin.php:628
+msgid "Page cache"
+msgstr ""
+
+#: includes/class-slc-admin.php:478
+msgid "Serve saved HTML pages to logged-out visitors."
+msgstr ""
+
+#: includes/class-slc-admin.php:479
+msgid "Cache lifespan (hours)"
+msgstr ""
+
+#: includes/class-slc-admin.php:479
+msgid ""
+"Pages older than this are deleted and re-warmed. Keep it under 12 so "
+"WordPress nonces in forms stay valid. 0 = never expire."
+msgstr ""
+
+#: includes/class-slc-admin.php:480
+msgid "Stampede protection"
+msgstr ""
+
+#: includes/class-slc-admin.php:480
+msgid ""
+"When many visitors hit a page that is not cached yet, only the first one "
+"builds it. The others wait up to 3 seconds and get the finished copy instead "
+"of rendering the page again."
+msgstr ""
+
+#: includes/class-slc-admin.php:481
+msgid "Serve expired pages while refreshing"
+msgstr ""
+
+#: includes/class-slc-admin.php:481
+msgid ""
+"When a page reaches its lifespan it is not deleted. It keeps being served "
+"while a fresh copy is built in the background, so nobody waits for a cold "
+"page. Works best on PHP-FPM; on other setups the refresh runs from the "
+"hourly expiry job only."
+msgstr ""
+
+#: includes/class-slc-admin.php:482
+msgid "Longest time to serve an expired page (hours)"
+msgstr ""
+
+#: includes/class-slc-admin.php:482
+msgid ""
+"If a page could not be refreshed within this time it is deleted as before. "
+"Keep it small (1 to 3): the older an expired page gets, the more likely its "
+"form tokens (nonces) have stopped working."
+msgstr ""
+
+#: includes/class-slc-admin.php:483
+msgid "Automatic preload"
+msgstr ""
+
+#: includes/class-slc-admin.php:483
+msgid ""
+"After clearing the cache, crawl the site in the background so visitors do "
+"not hit cold pages."
+msgstr ""
+
+#: includes/class-slc-admin.php:484
+msgid "Preload limit (pages)"
+msgstr ""
+
+#: includes/class-slc-admin.php:484
+msgid "Maximum number of recently updated pages to warm."
+msgstr ""
+
+#: includes/class-slc-admin.php:485
+msgid "Preload from sitemap"
+msgstr ""
+
+#: includes/class-slc-admin.php:485
+msgid ""
+"Also warm the URLs in your XML sitemap (WordPress, Yoast, Rank Math, "
+"AIOSEO...). Runs in the background right after the normal preload starts."
+msgstr ""
+
+#: includes/class-slc-admin.php:486
+msgid "Sitemap URLs"
+msgstr ""
+
+#: includes/class-slc-admin.php:486
+msgid ""
+"Optional, one per line (full URL or /path). Leave empty to auto-detect /wp-"
+"sitemap.xml, /sitemap_index.xml and /sitemap.xml. Only URLs on this site are "
+"used."
+msgstr ""
+
+#: includes/class-slc-admin.php:487
+msgid "Sitemap preload limit (pages)"
+msgstr ""
+
+#: includes/class-slc-admin.php:487
+msgid "Maximum number of sitemap URLs to warm per run (10 to 5000)."
+msgstr ""
+
+#: includes/class-slc-admin.php:488
+msgid "Browser caching"
+msgstr ""
+
+#: includes/class-slc-admin.php:488
+msgid ""
+"Adds long expiry headers for images, fonts, CSS and JS through .htaccess."
+msgstr ""
+
+#: includes/class-slc-admin.php:489
+msgid "GZIP compression"
+msgstr ""
+
+#: includes/class-slc-admin.php:489
+msgid "Compresses HTML/CSS/JS through .htaccess (mod_deflate)."
+msgstr ""
+
+#: includes/class-slc-admin.php:490
+msgid "Always clear these pages"
+msgstr ""
+
+#: includes/class-slc-admin.php:490
+msgid ""
+"One per line: a path like /blog/ or a full URL of this site. Whenever a "
+"post, page or term is published, updated or deleted, these pages are cleared "
+"and warmed again as well. Use it for pages that show content from elsewhere: "
+"a home page with a latest-posts or ACF block, a landing page listing "
+"products. Not needed for archives, categories and the home blog page, which "
+"are already handled."
+msgstr ""
+
+#: includes/class-slc-admin.php:491
+msgid "Never cache these URLs"
+msgstr ""
+
+#: includes/class-slc-admin.php:491
+msgid ""
+"One per line. Matches the start of the path; use * as a wildcard. Example: /"
+"shop/*"
+msgstr ""
+
+#: includes/class-slc-admin.php:492
+msgid "Never cache when these cookies exist"
+msgstr ""
+
+#: includes/class-slc-admin.php:492
+msgid ""
+"One per line. Letters, numbers, _ - . only. Logged-in, password and "
+"WooCommerce cookies are already excluded."
+msgstr ""
+
+#: includes/class-slc-admin.php:493
+msgid "Never cache these user agents"
+msgstr ""
+
+#: includes/class-slc-admin.php:493
+msgid "One per line (partial match)."
+msgstr ""
+
+#: includes/class-slc-admin.php:494
+msgid "Ignore these URL parameters"
+msgstr ""
+
+#: includes/class-slc-admin.php:494
+msgid ""
+"Pages with only these parameters (tracking links) use the normal cached "
+"copy, served by Apache like any other cached page. One name per line; "
+"letters, numbers, _ and - are served by Apache, other names are still "
+"handled by the PHP fallback."
+msgstr ""
+
+#: includes/class-slc-admin.php:495
+msgid "Cache these URL parameters"
+msgstr ""
+
+#: includes/class-slc-admin.php:495
+msgid ""
+"Pages whose query string holds these parameters get their own cached copy "
+"per value, for example ?lang=fr or ?currency=eur. One per line: a name "
+"(\"lang\" caches any value made of letters, numbers, _ - and .) or a name "
+"with the values to allow (\"lang=en,fr,de\"). Any other value, and any "
+"parameter that is on neither list, is still never cached. Prefer the second "
+"form: it stops anyone from filling the cache folder with made-up values. "
+"Names are case-sensitive. These copies are served by the PHP fallback (HIT "
+"(php)), not directly by Apache. Your theme or plugin must really change the "
+"page for the parameter, otherwise every value just stores the same page."
+msgstr ""
+
+#: includes/class-slc-admin.php:496
+msgid "Cache pages for logged-in roles"
+msgstr ""
+
+#: includes/class-slc-admin.php:496
+msgid ""
+"One role per line, for example subscriber or customer. Members of a listed "
+"role share one cached copy per role, served by PHP (HIT (php, role)). Only "
+"for sites where every member of that role sees the same page: a shop front, "
+"a members-only blog. The admin bar is hidden for these roles, and a page "
+"that contains a nonce or the visitor's own name or e-mail is never cached. "
+"Roles that can edit posts (administrator, editor, author, contributor) are "
+"ignored. Test with two different accounts before relying on it."
+msgstr ""
+
+#: includes/class-slc-admin.php:497
+msgid "Trust the proxy HTTPS header"
+msgstr ""
+
+#: includes/class-slc-admin.php:497
+msgid ""
+"Turn this on when your site sits behind a proxy, load balancer or CDN that "
+"terminates HTTPS and tells WordPress through the X-Forwarded-Proto header "
+"(Cloudflare, most hosting load balancers). Speedlane then believes that "
+"header from any address, so https visitors get the https copy. Left off, the "
+"header is only believed from private or local addresses, because anyone can "
+"send it. It is on automatically while Cloudflare is switched on in "
+"Speedlane. Visiting your site over https and seeing HIT (never a mixed http/"
+"https copy) is the test."
+msgstr ""
+
+#: includes/class-slc-admin.php:498
+msgid "Extra hostnames"
+msgstr ""
+
+#: includes/class-slc-admin.php:498
+msgid ""
+"Pages are only cached for your Home / Site URL host (and its www or non-www "
+"twin). Add other hostnames that serve this same site, one per line (for "
+"example a second domain). Requests for any other Host header are never "
+"cached."
+msgstr ""
+
+#: includes/class-slc-admin.php:501
+msgid "Minify CSS"
+msgstr ""
+
+#: includes/class-slc-admin.php:501
+msgid ""
+"Creates minified copies of local CSS files (skips *.min.css). Relative url() "
+"paths are rewritten."
+msgstr ""
+
+#: includes/class-slc-admin.php:502
+msgid "Minify JavaScript"
+msgstr ""
+
+#: includes/class-slc-admin.php:502
+msgid ""
+"Removes comments and whitespace with a real tokenizer (strings, regular "
+"expressions and template literals are left untouched, variable names are not "
+"changed). Skips *.min.js. A file that cannot be processed with confidence is "
+"left as it is."
+msgstr ""
+
+#: includes/class-slc-admin.php:503
+msgid "Minify HTML"
+msgstr ""
+
+#: includes/class-slc-admin.php:503
+msgid ""
+"Removes HTML comments and extra spaces and line breaks between tags, so the "
+"page is a little smaller. Scripts, styles, preformatted text and text boxes "
+"are left exactly as they are. Test the site after turning it on."
+msgstr ""
+
+#: includes/class-slc-admin.php:504
+msgid "Exclude from minify"
+msgstr ""
+
+#: includes/class-slc-admin.php:504
+msgid "One keyword per line, matched against the file URL."
+msgstr ""
+
+#: includes/class-slc-admin.php:505
+msgid "Combine CSS files"
+msgstr ""
+
+#: includes/class-slc-admin.php:505
+msgid ""
+"Merges neighbouring local stylesheets into one file. Same media only, "
+"original order kept; an inline <style> or a stylesheet that cannot be merged "
+"(external, @import, integrity/onload attributes) starts a new group. Test "
+"your pages after turning this on."
+msgstr ""
+
+#: includes/class-slc-admin.php:506
+msgid "Combine JavaScript files"
+msgstr ""
+
+#: includes/class-slc-admin.php:506
+msgid ""
+"Merges neighbouring local scripts into one file, in the original order. "
+"Inline scripts, async/module scripts, scripts with extra attributes, files "
+"that start with \"use strict\" or use document.currentScript are never "
+"merged and end a group. One error in a merged file stops the scripts after "
+"it, so test sliders, menus, popups and forms."
+msgstr ""
+
+#: includes/class-slc-admin.php:507
+msgid "Exclude from combine"
+msgstr ""
+
+#: includes/class-slc-admin.php:507
+msgid ""
+"One keyword per line, matched against the file URL. Use it for a file that "
+"breaks when merged."
+msgstr ""
+
+#: includes/class-slc-admin.php:508
+msgid "Defer JavaScript"
+msgstr ""
+
+#: includes/class-slc-admin.php:508
+msgid ""
+"Adds the defer attribute to external scripts. Turn off if a page breaks."
+msgstr ""
+
+#: includes/class-slc-admin.php:509
+msgid "Exclude from defer"
+msgstr ""
+
+#: includes/class-slc-admin.php:509
+msgid "One keyword per line, matched against the script URL."
+msgstr ""
+
+#: includes/class-slc-admin.php:510
+msgid "Delay JavaScript"
+msgstr ""
+
+#: includes/class-slc-admin.php:510
+msgid ""
+"Scripts matching the keywords below load only after the first click, scroll, "
+"key press or touch. Great for analytics and chat widgets."
+msgstr ""
+
+#: includes/class-slc-admin.php:511
+msgid "Delay keywords"
+msgstr ""
+
+#: includes/class-slc-admin.php:511
+msgid ""
+"One per line. Matched against the script URL or the inline script content."
+msgstr ""
+
+#: includes/class-slc-admin.php:512
+msgid "Delay fallback timeout (seconds)"
+msgstr ""
+
+#: includes/class-slc-admin.php:512
+msgid ""
+"Also load delayed scripts after this many seconds without interaction. 0 = "
+"wait for interaction only."
+msgstr ""
+
+#: includes/class-slc-admin.php:515 includes/class-slc-admin.php:595
+#: includes/class-slc-admin.php:647
+msgid "Critical CSS"
+msgstr ""
+
+#: includes/class-slc-admin.php:515
+msgid ""
+"Inlines the CSS needed for the first screen and loads the stylesheets "
+"without blocking the first paint. Only pages that have generated critical "
+"CSS (see below) are changed. Turn it on, generate, then test in a private "
+"window."
+msgstr ""
+
+#: includes/class-slc-admin.php:516
+msgid "Keep these stylesheets render-blocking"
+msgstr ""
+
+#: includes/class-slc-admin.php:516
+msgid ""
+"One keyword per line, matched against the stylesheet URL. Use it for a "
+"stylesheet that causes a flash of unstyled content when loaded late."
+msgstr ""
+
+#: includes/class-slc-admin.php:517
+msgid "Always keep these selectors"
+msgstr ""
+
+#: includes/class-slc-admin.php:517
+msgid ""
+"One keyword per line, matched against CSS selectors while generating (for "
+"example a sticky-header class that is added by JavaScript). Applies the next "
+"time you generate."
+msgstr ""
+
+#: includes/class-slc-admin.php:518
+msgid "Fallback critical CSS (advanced)"
+msgstr ""
+
+#: includes/class-slc-admin.php:518
+msgid ""
+"Optional. CSS inlined on pages that have no generated file of their own. "
+"Leave empty unless you know the CSS is valid for every page; those pages "
+"then load the stylesheets late too."
+msgstr ""
+
+#: includes/class-slc-admin.php:521
+msgid "Lazy load images"
+msgstr ""
+
+#: includes/class-slc-admin.php:521
+msgid "Adds loading=\"lazy\" to images."
+msgstr ""
+
+#: includes/class-slc-admin.php:522
+msgid "Lazy load iframes"
+msgstr ""
+
+#: includes/class-slc-admin.php:522
+msgid "Adds loading=\"lazy\" to iframes (maps, videos)."
+msgstr ""
+
+#: includes/class-slc-admin.php:523
+msgid "YouTube / Vimeo facade"
+msgstr ""
+
+#: includes/class-slc-admin.php:523
+msgid ""
+"Replaces YouTube and Vimeo embeds with a thumbnail and a play button. The "
+"real player (and its 500 KB+ of scripts) only loads when the visitor clicks, "
+"which helps LCP, total blocking time and page weight. Works for Elementor "
+"video widgets, the WordPress embed block and pasted iframes. Videos that "
+"autoplay or run as a background are left alone, as is any iframe matching "
+"the \"Exclude from lazy load\" keywords or carrying data-slc-nofacade. Test "
+"video widgets, popups and tabs after turning it on."
+msgstr ""
+
+#: includes/class-slc-admin.php:524
+msgid "Don't preload videos and audio"
+msgstr ""
+
+#: includes/class-slc-admin.php:524
+msgid ""
+"Adds preload=\"none\" (video with a poster image) or preload=\"metadata\" to "
+"self-hosted <video> and <audio> tags that have no preload setting, so the "
+"browser does not download whole files before anyone presses play. Autoplay "
+"media and the \"Exclude from lazy load\" keywords are left alone. Videos "
+"without a poster show their first frame; test background videos and custom "
+"players."
+msgstr ""
+
+#: includes/class-slc-admin.php:525
+msgid "Skip the first N images"
+msgstr ""
+
+#: includes/class-slc-admin.php:525
+msgid ""
+"Images at the top of the page (logo, hero) are loaded normally. Default 2."
+msgstr ""
+
+#: includes/class-slc-admin.php:526
+msgid "Exclude from lazy load"
+msgstr ""
+
+#: includes/class-slc-admin.php:526
+msgid ""
+"One keyword per line, matched against the whole <img>/<iframe> tag (class, "
+"src...)."
+msgstr ""
+
+#: includes/class-slc-admin.php:527
+msgid "Lazy load CSS background images"
+msgstr ""
+
+#: includes/class-slc-admin.php:527
+msgid ""
+"Holds back the background images of the sections below until they are about "
+"to scroll into view. Works for backgrounds set in CSS files (Elementor) and "
+"in inline styles. Test hero areas, sliders, sticky elements and popups after "
+"turning it on."
+msgstr ""
+
+#: includes/class-slc-admin.php:528
+msgid "Skip the first N sections"
+msgstr ""
+
+#: includes/class-slc-admin.php:528
+msgid ""
+"The first sections (header, hero) keep their background so the first screen "
+"is never delayed. Default 3."
+msgstr ""
+
+#: includes/class-slc-admin.php:529
+msgid "Lazy background classes"
+msgstr ""
+
+#: includes/class-slc-admin.php:529
+msgid ""
+"One class name per line, exact match, no dot. Every element with one of "
+"these classes (after the first N) and everything inside it loads its "
+"background on scroll. Default: elementor-top-section and e-parent (top-level "
+"Elementor sections and containers). The \"Exclude from lazy load\" keywords "
+"above also apply."
+msgstr ""
+
+#: includes/class-slc-admin.php:530
+msgid "Add missing image width and height"
+msgstr ""
+
+#: includes/class-slc-admin.php:530
+msgid ""
+"Adds width and height to local images that have neither, so the browser "
+"reserves the space and the page does not jump while images load (less layout "
+"shift). Images with a width/height/style size, data-src lazy placeholders, "
+"SVGs and external images are left alone."
+msgstr ""
+
+#: includes/class-slc-admin.php:531
+msgid "Preload the main image"
+msgstr ""
+
+#: includes/class-slc-admin.php:531
+msgid ""
+"Finds the first large image (width 400+ among the first 3) and preloads it "
+"with high priority."
+msgstr ""
+
+#: includes/class-slc-admin.php:532
+msgid "Preload fonts"
+msgstr ""
+
+#: includes/class-slc-admin.php:532
+msgid "Full URLs of font files, one per line (woff2 recommended)."
+msgstr ""
+
+#: includes/class-slc-admin.php:533
+msgid "Host Google Fonts locally"
+msgstr ""
+
+#: includes/class-slc-admin.php:533
+msgid ""
+"Downloads Google Fonts files to your server and removes the connection to "
+"Google."
+msgstr ""
+
+#: includes/class-slc-admin.php:534
+msgid "Show text while fonts load (font-display: swap)"
+msgstr ""
+
+#: includes/class-slc-admin.php:534
+msgid ""
+"Adds display=swap to Google Fonts links and font-display: swap to @font-face "
+"rules in inline styles and local stylesheets, so text is visible right away. "
+"Icon fonts (Font Awesome, eicons, Dashicons...) are left alone on purpose, "
+"because swapping them shows wrong characters. Local stylesheets with @font-"
+"face are copied to the cache folder with the change."
+msgstr ""
+
+#: includes/class-slc-admin.php:535
+msgid "Automatic connection hints"
+msgstr ""
+
+#: includes/class-slc-admin.php:535
+msgid ""
+"Looks at the final page: adds preconnect for Google Fonts (when still used) "
+"and dns-prefetch for up to 5 other third-party hosts that serve scripts or "
+"stylesheets."
+msgstr ""
+
+#: includes/class-slc-admin.php:536
+msgid "Preconnect to these hosts"
+msgstr ""
+
+#: includes/class-slc-admin.php:536
+msgid ""
+"One per line, for hosts needed right away (CDN, fonts, API). Example: "
+"https://cdn.example.com. Add the word crossorigin after the URL for fonts: "
+"https://fonts.gstatic.com crossorigin. Keep it to 4 or fewer; each one costs "
+"a connection."
+msgstr ""
+
+#: includes/class-slc-admin.php:537
+msgid "Preload links on hover"
+msgstr ""
+
+#: includes/class-slc-admin.php:537
+msgid ""
+"When a visitor hovers a link (or touches it on a phone), the next page is "
+"fetched in the background so it opens almost instantly. Only normal internal "
+"links without a query string are used; the \"Never cache these URLs\" list, "
+"wp-admin, login and logout links are skipped, as are slow (2G) and data-"
+"saver connections. Add data-slc-noprefetch to a link to exclude it. Safari "
+"does not support this and is skipped."
+msgstr ""
+
+#: includes/class-slc-admin.php:538
+msgid "DNS-prefetch these hosts"
+msgstr ""
+
+#: includes/class-slc-admin.php:538
+msgid ""
+"One per line. Cheaper than preconnect: only resolves the name. Use it for "
+"hosts needed later (analytics, chat, ads). Example: //www.googletagmanager."
+"com"
+msgstr ""
+
+#: includes/class-slc-admin.php:541
+msgid "Serve WebP"
+msgstr ""
+
+#: includes/class-slc-admin.php:541
+msgid ""
+"Creates a .webp copy of every JPEG/PNG and serves it to browsers that "
+"support it (about every browser). Needs Apache; image URLs and page HTML do "
+"not change."
+msgstr ""
+
+#: includes/class-slc-admin.php:542
+msgid "Serve AVIF"
+msgstr ""
+
+#: includes/class-slc-admin.php:542
+msgid ""
+"Creates an .avif copy, smaller than WebP but slower to create. Browsers that "
+"support AVIF get it first, then WebP, then the original."
+msgstr ""
+
+#: includes/class-slc-admin.php:543
+msgid "WebP quality (1-100)"
+msgstr ""
+
+#: includes/class-slc-admin.php:543
+msgid "Default 82. Lower = smaller files, more visible loss."
+msgstr ""
+
+#: includes/class-slc-admin.php:544
+msgid "AVIF quality (1-100)"
+msgstr ""
+
+#: includes/class-slc-admin.php:544
+msgid "Default 60. AVIF looks good at lower numbers than WebP."
+msgstr ""
+
+#: includes/class-slc-admin.php:545
+msgid "Convert new uploads"
+msgstr ""
+
+#: includes/class-slc-admin.php:545
+msgid ""
+"Converts new images in the background a few seconds after you upload them."
+msgstr ""
+
+#: includes/class-slc-admin.php:546
+msgid "Exclude from conversion"
+msgstr ""
+
+#: includes/class-slc-admin.php:546
+msgid ""
+"One keyword per line, matched against the file path (a folder name, a file "
+"name...)."
+msgstr ""
+
+#: includes/class-slc-admin.php:549
+msgid "Disable emojis"
+msgstr ""
+
+#: includes/class-slc-admin.php:549
+msgid "Removes the WordPress emoji script and styles."
+msgstr ""
+
+#: includes/class-slc-admin.php:550
+msgid "Disable embeds"
+msgstr ""
+
+#: includes/class-slc-admin.php:550
+msgid ""
+"Removes wp-embed.js. Embedding other WordPress posts as cards stops working."
+msgstr ""
+
+#: includes/class-slc-admin.php:551
+msgid "Disable Dashicons for visitors"
+msgstr ""
+
+#: includes/class-slc-admin.php:551
+msgid "Removes the Dashicons font on the front-end for logged-out users."
+msgstr ""
+
+#: includes/class-slc-admin.php:552
+msgid "Remove jQuery Migrate"
+msgstr ""
+
+#: includes/class-slc-admin.php:552
+msgid ""
+"Removes the legacy jQuery compatibility script. Test old plugins/themes "
+"first."
+msgstr ""
+
+#: includes/class-slc-admin.php:553
+msgid "Remove block CSS on Elementor pages"
+msgstr ""
+
+#: includes/class-slc-admin.php:553
+msgid "Removes Gutenberg block CSS on pages built with Elementor."
+msgstr ""
+
+#: includes/class-slc-admin.php:554
+msgid "Clean up <head>"
+msgstr ""
+
+#: includes/class-slc-admin.php:554
+msgid "Removes generator, RSD, WLW, shortlink and extra feed links."
+msgstr ""
+
+#: includes/class-slc-admin.php:555
+msgid "Heartbeat: front-end"
+msgstr ""
+
+#: includes/class-slc-admin.php:555 includes/class-slc-admin.php:556
+msgid "Reduce = every 60 s, Disable = off."
+msgstr ""
+
+#: includes/class-slc-admin.php:556
+msgid "Heartbeat: dashboard"
+msgstr ""
+
+#: includes/class-slc-admin.php:557
+msgid "Heartbeat: post/page editor"
+msgstr ""
+
+#: includes/class-slc-admin.php:557
+msgid "Disabling it stops autosave and post locking. \"Reduce\" is safer."
+msgstr ""
+
+#: includes/class-slc-admin.php:560
+msgid "Serve files from a CDN"
+msgstr ""
+
+#: includes/class-slc-admin.php:560
+msgid ""
+"Replaces this site's address with the CDN address for images, CSS, JS, "
+"fonts, video and audio from wp-content and wp-includes. Pages, admin-ajax "
+"and the REST API stay on your site. Turn it on only after the CDN is set up "
+"to pull from this site. Test the site afterwards, especially fonts and "
+"sliders."
+msgstr ""
+
+#: includes/class-slc-admin.php:561 includes/class-slc-admin.php:682
+msgid "CDN address"
+msgstr ""
+
+#: includes/class-slc-admin.php:561
+msgid ""
+"The address your CDN gives you, for example https://cdn.example.com or "
+"https://yoursite.b-cdn.net. Without a scheme, https:// is added. It must be "
+"different from this site's own address."
+msgstr ""
+
+#: includes/class-slc-admin.php:562
+msgid "Exclude from the CDN"
+msgstr ""
+
+#: includes/class-slc-admin.php:562
+msgid ""
+"One keyword per line, matched against the file URL. Files that match keep "
+"coming from your own site, for example a script that must stay same-origin."
+msgstr ""
+
+#: includes/class-slc-admin.php:565
+msgid "Clear cache when a product changes"
+msgstr ""
+
+#: includes/class-slc-admin.php:565
+msgid ""
+"Clears the product page, the shop, its categories and the home page when a "
+"price, sale price or product is updated (admin, import, REST API, scheduled "
+"sales)."
+msgstr ""
+
+#: includes/class-slc-admin.php:566
+msgid "Clear cache on In stock / Out of stock"
+msgstr ""
+
+#: includes/class-slc-admin.php:566
+msgid ""
+"Clears the product and the pages that list it when its stock status flips, "
+"so \"Out of stock\" shows right away."
+msgstr ""
+
+#: includes/class-slc-admin.php:567
+msgid "Clear cache on every stock change"
+msgstr ""
+
+#: includes/class-slc-admin.php:567
+msgid ""
+"Clears the product pages after every sale. Only needed if you show the exact "
+"stock quantity. Off by default because busy shops would clear the cache "
+"constantly."
+msgstr ""
+
+#: includes/class-slc-admin.php:568
+msgid "Clear all pages when WooCommerce settings are saved"
+msgstr ""
+
+#: includes/class-slc-admin.php:568
+msgid "Currency, tax display and similar settings change prices on every page."
+msgstr ""
+
+#: includes/class-slc-admin.php:569
+msgid "Trim WooCommerce assets on blog pages"
+msgstr ""
+
+#: includes/class-slc-admin.php:569
+msgid ""
+"Removes WooCommerce CSS/JS and cart fragments on blog posts and blog "
+"archives only. A header mini-cart will not refresh there until the page "
+"reloads. Test first."
+msgstr ""
+
+#: includes/class-slc-admin.php:589
+msgid "Overview"
+msgstr ""
+
+#: includes/class-slc-admin.php:590
+msgid "Caching"
+msgstr ""
+
+#: includes/class-slc-admin.php:592
+msgid "Speed"
+msgstr ""
+
+#: includes/class-slc-admin.php:594 includes/class-slc-admin.php:638
+msgid "File optimization"
+msgstr ""
+
+#: includes/class-slc-admin.php:596 includes/class-slc-admin.php:654
+msgid "Media & fonts"
+msgstr ""
+
+#: includes/class-slc-admin.php:597 includes/class-slc-admin.php:664
+msgid "Images"
+msgstr ""
+
+#: includes/class-slc-admin.php:598 includes/class-slc-admin.php:671
+msgid "Extras"
+msgstr ""
+
+#: includes/class-slc-admin.php:602
+msgid "Integrations"
+msgstr ""
+
+#: includes/class-slc-admin.php:604 includes/class-slc-admin.php:1319
+msgid "Cloudflare"
+msgstr ""
+
+#: includes/class-slc-admin.php:605 includes/class-slc-admin.php:679
+msgid "CDN"
+msgstr ""
+
+#: includes/class-slc-admin.php:606 includes/class-slc-admin.php:687
+msgid "WooCommerce"
+msgstr ""
+
+#: includes/class-slc-admin.php:610
+msgid "Maintenance"
+msgstr ""
+
+#: includes/class-slc-admin.php:612 includes/class-slc-admin.php:1423
+msgid "Database"
+msgstr ""
+
+#: includes/class-slc-admin.php:613 includes/class-slc-admin.php:1239
+msgid "Tools"
+msgstr ""
+
+#: includes/class-slc-admin.php:614 includes/class-slc-admin.php:939
+msgid "Debug"
+msgstr ""
+
+#: includes/class-slc-admin.php:624
+msgid "Cache"
+msgstr ""
+
+#: includes/class-slc-admin.php:625
+msgid "Saved copies of your pages, served to logged-out visitors."
+msgstr ""
+
+#: includes/class-slc-admin.php:627
+msgid ""
+"Something broke after turning on optimizations? Switch them all off in one "
+"click."
+msgstr ""
+
+#: includes/class-slc-admin.php:629
+msgid "Preload"
+msgstr ""
+
+#: includes/class-slc-admin.php:629
+msgid "Warm pages in the background so visitors rarely meet a cold page."
+msgstr ""
+
+#: includes/class-slc-admin.php:630
+msgid "Server rules"
+msgstr ""
+
+#: includes/class-slc-admin.php:630
+msgid "Written to your .htaccess file."
+msgstr ""
+
+#: includes/class-slc-admin.php:631
+msgid "Never cache"
+msgstr ""
+
+#: includes/class-slc-admin.php:631
+msgid "A page that matches any rule here is built fresh on every visit."
+msgstr ""
+
+#: includes/class-slc-admin.php:632
+msgid "Always clear"
+msgstr ""
+
+#: includes/class-slc-admin.php:632
+msgid "Extra pages to refresh every time content changes."
+msgstr ""
+
+#: includes/class-slc-admin.php:633
+msgid "URLs and hostnames"
+msgstr ""
+
+#: includes/class-slc-admin.php:634
+msgid "Logged-in visitors"
+msgstr ""
+
+#: includes/class-slc-admin.php:634
+msgid "Off by default. Normally logged-in visitors always get a fresh page."
+msgstr ""
+
+#: includes/class-slc-admin.php:639
+msgid ""
+"Make CSS and JavaScript smaller and load later. Turn these on one at a time "
+"and check the site after each."
+msgstr ""
+
+#: includes/class-slc-admin.php:641
+msgid "Minify"
+msgstr ""
+
+#: includes/class-slc-admin.php:642
+msgid "Combine"
+msgstr ""
+
+#: includes/class-slc-admin.php:643
+msgid "Load timing"
+msgstr ""
+
+#: includes/class-slc-admin.php:648
+msgid "Inline the CSS for the first screen so pages paint sooner."
+msgstr ""
+
+#: includes/class-slc-admin.php:655
+msgid "Load images, video and fonts only when and where they are needed."
+msgstr ""
+
+#: includes/class-slc-admin.php:657
+msgid "Lazy loading"
+msgstr ""
+
+#: includes/class-slc-admin.php:658
+msgid "First screen"
+msgstr ""
+
+#: includes/class-slc-admin.php:659
+msgid "Fonts"
+msgstr ""
+
+#: includes/class-slc-admin.php:660
+msgid "Connection hints"
+msgstr ""
+
+#: includes/class-slc-admin.php:665
+msgid ""
+"Create WebP and AVIF copies that Apache serves to browsers that support them."
+msgstr ""
+
+#: includes/class-slc-admin.php:672
+msgid "Remove things WordPress loads that most sites never use."
+msgstr ""
+
+#: includes/class-slc-admin.php:674
+msgid "Remove"
+msgstr ""
+
+#: includes/class-slc-admin.php:675
+msgid "Heartbeat"
+msgstr ""
+
+#: includes/class-slc-admin.php:675
+msgid "The background signal WordPress sends while a page is open."
+msgstr ""
+
+#: includes/class-slc-admin.php:680
+msgid ""
+"Serve images, CSS, JavaScript and fonts from a CDN address instead of your "
+"own server."
+msgstr ""
+
+#: includes/class-slc-admin.php:682
+msgid ""
+"Create a \"pull\" zone at your CDN provider with this site as the origin, "
+"then enter the address it gives you."
+msgstr ""
+
+#: includes/class-slc-admin.php:683
+msgid "Exclude"
+msgstr ""
+
+#: includes/class-slc-admin.php:688
+msgid "Keep prices and stock correct in the cache."
+msgstr ""
+
+#: includes/class-slc-admin.php:690
+msgid "Clear the cache when"
+msgstr ""
+
+#: includes/class-slc-admin.php:691
+msgid "Assets"
+msgstr ""
+
+#: includes/class-slc-admin.php:763
+msgid "OK"
+msgstr ""
+
+#: includes/class-slc-admin.php:766
+msgid "Problem"
+msgstr ""
+
+#: includes/class-slc-admin.php:872
+msgid "Compatibility presets"
+msgstr ""
+
+#: includes/class-slc-admin.php:872
+msgid ""
+"One click fills the right boxes below for a plugin or a common case. Nothing "
+"is saved until you press Save. Only what is missing is added."
+msgstr ""
+
+#: includes/class-slc-admin.php:939
+msgid ""
+"Find out why a page is or is not cached, and download a report for support."
+msgstr ""
+
+#: includes/class-slc-admin.php:987
+msgid "More"
+msgstr ""
+
+#: includes/class-slc-admin.php:1164
+msgid "Fast path"
+msgstr ""
+
+#: includes/class-slc-admin.php:1164 includes/class-slc-admin.php:1165
+#: includes/class-slc-admin.php:1166 includes/class-slc-admin.php:1168
+msgid "Visitor"
+msgstr ""
+
+#: includes/class-slc-admin.php:1164
+msgid "Apache rules"
+msgstr ""
+
+#: includes/class-slc-admin.php:1164 includes/class-slc-admin.php:1165
+msgid "Saved page"
+msgstr ""
+
+#: includes/class-slc-admin.php:1165
+msgid "Slower but safe route"
+msgstr ""
+
+#: includes/class-slc-admin.php:1165
+msgid "PHP and WordPress core"
+msgstr ""
+
+#: includes/class-slc-admin.php:1166
+msgid "Page not saved yet"
+msgstr ""
+
+#: includes/class-slc-admin.php:1166
+msgid "WordPress builds it"
+msgstr ""
+
+#: includes/class-slc-admin.php:1166
+msgid "Copy saved"
+msgstr ""
+
+#: includes/class-slc-admin.php:1168
+msgid "Without the cache"
+msgstr ""
+
+#: includes/class-slc-admin.php:1168
+msgid "WordPress builds the page"
+msgstr ""
+
+#: includes/class-slc-admin.php:1213
+msgid "Actions"
+msgstr ""
+
+#: includes/class-slc-admin.php:1227
+msgid "Check it from the command line"
+msgstr ""
+
+#: includes/class-slc-admin.php:1227
+msgid "Run it twice. The first request shows MISS, then HIT."
+msgstr ""
+
+#: includes/class-slc-admin.php:1239
+msgid "Back up, move or reset your settings."
+msgstr ""
+
+#: includes/class-slc-admin.php:1242
+msgid "Export settings"
+msgstr ""
+
+#: includes/class-slc-admin.php:1242
+msgid "Reuse your setup on another site."
+msgstr ""
+
+#: includes/class-slc-admin.php:1248
+msgid "Import settings"
+msgstr ""
+
+#: includes/class-slc-admin.php:1248
+msgid "Upload an exported file, or paste the JSON. Unknown keys are ignored."
+msgstr ""
+
+#: includes/class-slc-admin.php:1259
+msgid "Diagnostic report"
+msgstr ""
+
+#: includes/class-slc-admin.php:1259
+msgid "For when something does not work and you need to ask for help."
+msgstr ""
+
+#: includes/class-slc-admin.php:1264
+msgid "Command line"
+msgstr ""
+
+#: includes/class-slc-admin.php:1264
+msgid "WP-CLI commands for cron jobs and deployments."
+msgstr ""
+
+#: includes/class-slc-admin.php:1279
+msgid "Reset settings"
+msgstr ""
+
+#: includes/class-slc-admin.php:1279
+msgid "Puts every Speedlane setting back to its default and clears the cache."
+msgstr ""
+
+#: includes/class-slc-admin.php:1319
+msgid ""
+"When Speedlane clears cached pages, clear the same pages from Cloudflare so "
+"visitors never see an old copy from the edge."
+msgstr ""
+
+#: includes/class-slc-admin.php:1322
+msgid "Status"
+msgstr ""
+
+#: includes/class-slc-admin.php:1347
+msgid "Connection"
+msgstr ""
+
+#: includes/class-slc-admin.php:1347
+msgid ""
+"Create a token in Cloudflare: My Profile > API Tokens > Create Token > "
+"Custom token. Permissions: Zone > Cache Purge > Purge, and Zone > Zone > "
+"Read. Zone resources: your site."
+msgstr ""
+
+#: includes/class-slc-admin.php:1387
+msgid "What to purge"
+msgstr ""
+
+#: includes/class-slc-admin.php:1387
+msgid ""
+"Pages that change one by one (a post update, a comment) or all at once (a "
+"menu, theme or settings change)."
+msgstr ""
+
+#: includes/class-slc-admin.php:1401
+msgid "Good to know"
+msgstr ""
+
+#: includes/class-slc-admin.php:1410
+msgid "Disconnect"
+msgstr ""
+
+#: includes/class-slc-admin.php:1410
+msgid ""
+"Removes the saved token, key and zone from this site. It does not change "
+"anything in Cloudflare."
+msgstr ""
+
+#: includes/class-slc-admin.php:1423
+msgid ""
+"Remove the clutter WordPress leaves behind. Take a database backup first, "
+"because deleted rows cannot be restored."
+msgstr ""
+
+#: includes/class-slc-admin.php:1437
+msgid "Clean now"
+msgstr ""
+
+#: includes/class-slc-admin.php:1452
+msgid "Optimize tables"
+msgstr ""
+
+#: includes/class-slc-admin.php:1452
+msgid ""
+"Runs OPTIMIZE TABLE on the main WordPress tables. Do it at a quiet time."
+msgstr ""
+
+#: includes/class-slc-admin.php:1463
+msgid "Scheduled cleanup"
+msgstr ""
+
+#: includes/class-slc-admin.php:1463
+msgid "Runs through WP-Cron. Only the items ticked here are cleaned."
+msgstr ""
+
+#: includes/class-slc-page-exclude.php:123
+msgid "Don’t cache this page"
+msgstr ""
+
+#: includes/class-slc-page-exclude.php:124
+msgid ""
+"Use for pages with live content (forms with nonces, dashboards, countdowns). "
+"The cached copy is deleted when you save."
+msgstr ""
+
+#: includes/class-slc-page-exclude.php:127
+msgid "Turn off for this page:"
+msgstr ""
+
+#: includes/class-slc-page-exclude.php:131
+msgid ""
+"Only this page, and only for options that are on in Settings. The page is "
+"cached again without them when you save."
+msgstr ""
+
+#: includes/class-slc-page-exclude.php:199
+msgid "Not cached"
+msgstr ""
+
+#: includes/class-slc-admin.php:502
+msgid "Pre-compressed copies"
+msgstr ""
+
+#: includes/class-slc-admin.php:476
+msgid "Saves a compressed copy next to each cached page and sends it as it is (with Content-Encoding), so a visitor never waits for the server to compress the page. Pages are compressed once, when they are cached. Browsers that do not accept it get the normal page."
+msgstr ""
+
+#: includes/class-slc-admin.php:478
+msgid "This server has no zlib extension, so no copies can be made."
+msgstr ""
+
+#: includes/class-slc-admin.php:481
+msgid "Made here: gzip and Brotli."
+msgstr ""
+
+#: includes/class-slc-admin.php:483
+msgid "Made here: gzip. Brotli copies need the PHP \"brotli\" extension, which this server does not have."
+msgstr ""
+
+msgid "Preload order"
+msgstr ""
+
+msgid "Pages per batch"
+msgstr ""
+
+msgid "Pause between pages (ms)"
+msgstr ""
+
+msgid "Wait when the server is busy (% of CPU load)"
+msgstr ""
+
+msgid "Nginx rules"
+msgstr ""
+
+msgid "Test finished. See the status on this page."
+msgstr ""
+
+msgid "Nginx does not read .htaccess, so the rules that serve saved pages without PHP are added to the Nginx configuration instead."
+msgstr ""
+
+msgid "Only needed when Nginx serves your site directly (not Apache or LiteSpeed)."
+msgstr ""
+
+msgid "Deploy hooks"
+msgstr ""
+
+msgid "Deploy hook settings saved."
+msgstr ""
+
+msgid "New token made. The old one no longer works: update your pipelines."
+msgstr ""
+
+msgid "Cache rule: let Cloudflare keep your pages"
+msgstr ""
+
+msgid "Purge by path or by tag"
+msgstr ""
+
+#: includes/class-slc-admin.php:632
+msgid "Lazy rendering of sections (content-visibility)"
+msgstr ""
+
+#: includes/class-slc-admin.php:632
+msgid "Lets the browser skip the layout and painting of sections below the first screen until they are about to scroll into view, so the first paint and interaction come sooner on long pages. Pure CSS, no JavaScript. The first sections (header, hero) are never touched. Sections get layout and paint containment: content that sticks out of a section (a menu that opens downwards, a tooltip, a shadow or a decoration that overlaps the next section) is clipped, so test mega menus, sticky parts, popups and overlapping shapes after turning it on and add a keyword to the exclude list for any section that breaks."
+msgstr ""
+
+#: includes/class-slc-admin.php:633
+msgid "Lazy rendering: skip the first N sections"
+msgstr ""
+
+#: includes/class-slc-admin.php:633
+msgid "The first sections (header, hero) are rendered normally. Default 3."
+msgstr ""
+
+#: includes/class-slc-admin.php:634
+msgid "Lazy rendering: placeholder height (px)"
+msgstr ""
+
+#: includes/class-slc-admin.php:634
+msgid "The height the browser assumes for a skipped section until it has been shown once (then it remembers the real height). A value near your typical section height keeps the scroll bar from jumping. Default 600."
+msgstr ""
+
+#: includes/class-slc-admin.php:635
+msgid "Lazy rendering: section classes"
+msgstr ""
+
+#: includes/class-slc-admin.php:635
+msgid "One class name per line, exact match, no dot. Every element with one of these classes (after the first N) is rendered lazily. Default: elementor-top-section and e-parent (top-level Elementor sections and containers)."
+msgstr ""
+
+#: includes/class-slc-admin.php:636
+msgid "Lazy rendering: exclude"
+msgstr ""
+
+#: includes/class-slc-admin.php:636
+msgid "One keyword per line, matched against the whole opening tag of the section (class, id, data attributes). A section that matches is rendered normally. The default keywords skip sticky sections (Elementor puts \"sticky\" in the section settings) and sections you mark with the class no-lazy-render."
+msgstr ""
+
+#: includes/class-slc-admin.php:645
+msgid "Instant navigation (Speculation Rules)"
+msgstr ""
+
+#: includes/class-slc-admin.php:645
+msgid "Tells Chrome, Edge and other Chromium browsers to fetch the next page just before a visitor opens it, so it appears almost instantly. This is the modern replacement for the hover script above; when both are on, Chromium browsers use this one and the hover script only serves the other browsers. Never used for logged-in visitors. Links with a query string, wp-admin, login and logout links, the WooCommerce cart, checkout and account pages, your \"Never cache these URLs\" list and the exclude list below are skipped. Add data-slc-noprefetch or rel=\"nofollow\" to a link to exclude it. Browsers without support ignore it."
+msgstr ""
+
+#: includes/class-slc-admin.php:646
+msgid "Instant navigation: mode"
+msgstr ""
+
+#: includes/class-slc-admin.php:646
+msgid "Prefetch downloads the next page only. Prerender also builds it in a hidden tab, which is faster still, but the scripts of that page (analytics, chat, popups) run before the visitor arrives, so views can be counted too early. Prefetch is the safe choice."
+msgstr ""
+
+#: includes/class-slc-admin.php:647
+msgid "Instant navigation: when to start"
+msgstr ""
+
+#: includes/class-slc-admin.php:647
+msgid "Moderate starts when the pointer rests on a link for a moment (on phones, when the link is pressed or comes into focus). Conservative waits until the link is pressed. Conservative wastes the least bandwidth."
+msgstr ""
+
+#: includes/class-slc-admin.php:648
+msgid "Instant navigation: exclude"
+msgstr ""
+
+#: includes/class-slc-admin.php:648
+msgid "Extra paths that must never be fetched ahead, one per line, starting with a slash. A trailing * works as a wildcard. Example: /pricing/ or /downloads/*"
+msgstr ""
+
+#: includes/class-slc-admin.php:666
+msgid "Remove version numbers from CSS and JS links"
+msgstr ""
+
+#: includes/class-slc-admin.php:666
+msgid "Removes the ?ver=6.5 part from the URLs of local stylesheets and scripts, so proxies and some speed tests can cache them. Only the ver parameter is removed; other parameters stay. Skipped for the admin area, the customizer and the Elementor editor. The version number is what makes browsers fetch a changed file, so keep this off if you rely on it: after a plugin or theme update, visitors can keep an old CSS or JS file until their browser copy expires. Files that Speedlane minified or combined already change name when their content changes, so they are not affected."
+msgstr ""
+
+#: includes/class-slc-admin.php:667
+msgid "Keep the version number on these"
+msgstr ""
+
+#: includes/class-slc-admin.php:667
+msgid "One keyword per line, matched against the file URL. The defaults keep it on files in the uploads folder (Elementor writes its page CSS there and relies on the number to show changes) and on Speedlane's own cache folder."
+msgstr ""
+
+#: includes/class-slc-admin.php
+msgid "Disable XML-RPC"
+msgstr ""
+
+#: includes/class-slc-admin.php
+msgid "Disable self-pingbacks"
+msgstr ""
+
+#: includes/class-slc-admin.php
+msgid "Remove REST API links from <head>"
+msgstr ""
+
+#: includes/class-slc-admin.php
+msgid "Remove the comment reply script"
+msgstr ""
+
+#: includes/class-slc-admin.php
+msgid "Remove global styles and SVG filters"
+msgstr ""
+
+#: includes/class-slc-admin.php
+msgid "Limit post revisions (0 = WordPress default)"
+msgstr ""
+
+#: includes/class-slc-admin.php
+msgid "Security and clean-up"
+msgstr ""
+
+#: includes/class-slc-admin.php
+msgid "Turn off cart fragments outside the shop"
+msgstr ""
+
+#: includes/class-slc-admin.php
+msgid "Switches off xmlrpc.php and removes the X-Pingback header. Stops bots from guessing passwords through it. Keep it off if you use the WordPress mobile app, Jetpack or another tool that connects through XML-RPC."
+msgstr ""
+
+#: includes/class-slc-admin.php
+msgid "Stops WordPress from sending a pingback to your own posts when one post links to another, so you do not get a \"comment\" from yourself."
+msgstr ""
+
+#: includes/class-slc-admin.php
+msgid "Removes the wp-json and oEmbed discovery links from the page head and the Link header. The REST API itself keeps working."
+msgstr ""
+
+#: includes/class-slc-admin.php
+msgid "Removes comment-reply.js from pages where visitors cannot reply to a comment in a thread (comments closed, or threaded comments off)."
+msgstr ""
+
+#: includes/class-slc-admin.php
+msgid "Removes the inline global-styles CSS and the hidden SVG filter code WordPress adds to every page. Only for classic themes (block themes need them), and it can change colors or font sizes that come from theme.json. Check the site after turning it on."
+msgstr ""
+
+#: includes/class-slc-admin.php
+msgid "Keeps only this many saved versions per post or page, for example 5. New saves stop piling up; old ones are removed with Database > Post revisions. A lower limit set in wp-config.php is kept."
+msgstr ""
+
+#: includes/class-slc-admin.php
+msgid "Removes the cart fragments script (the background request that refreshes the mini cart) on every page that is not a shop, product, cart, checkout or account page. A header mini-cart will not refresh on those pages until the page reloads. Test first."
+msgstr ""
+
+msgid "Advanced settings"
+msgstr ""
+
+msgid "%d changed"
+msgstr ""
+
+msgid "Preload fine-tuning"
+msgstr ""
+
+msgid "How many pages are prepared, in what order and how gently. The normal values suit most sites."
+msgstr ""
+
+msgid "Lazy loading fine-tuning"
+msgstr ""
+
+msgid "Section counts, class names and words to leave out."
+msgstr ""
+
+msgid "Font fine-tuning"
+msgstr ""
+
+msgid "Your own list of fonts to load early, and how many to pick."
+msgstr ""
+
+msgid "Connection fine-tuning"
+msgstr ""
+
+msgid "Service addresses and how early the next page is loaded."
+msgstr ""
+
+msgid "Simple view shows the main switches. %d more settings are hidden."
+msgstr ""
+
+msgid "Changed from the default among them: %d."
+msgstr ""
+
+msgid "Show all settings"
+msgstr ""
+
+msgid "Simple shows the main switches and hides the technical sections. Choose Advanced to see everything."
+msgstr ""
+
+msgid "Advanced shows every section and setting. Choose Simple for just the basics."
+msgstr ""
+
+msgid "your own settings"
+msgstr ""
+
+msgid "Using %s"
+msgstr ""
+
+msgid "Change"
+msgstr ""
+
+msgid "Save pages ahead of time"
+msgstr ""
