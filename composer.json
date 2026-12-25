@@ -1,5 +1,5 @@
 {
-	"name": "imagint/speedlane-cache",
+	"name": "ong/speedlane-cache",
 	"description": "Speedlane Cache for WordPress (Apache page cache and performance plugin).",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",

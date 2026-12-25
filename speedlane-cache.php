@@ -5,7 +5,7 @@
  * Version: 1.80.39
  * Requires PHP: 7.4
  * Requires at least: 5.8
- * Author: Imagint
+ * Author: Ong
  * License: GPL-2.0-or-later
  * Text Domain: speedlane-cache
  * Domain Path: /languages

@@ -1,5 +1,5 @@
 === Speedlane Cache ===
-Contributors: imagint
+Contributors: ong
 Tags: cache, page cache, performance, speed, elementor
 Requires at least: 5.8
 Tested up to: 7.2
