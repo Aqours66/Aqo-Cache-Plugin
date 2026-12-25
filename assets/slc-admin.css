@@ -1,0 +1,1162 @@
+/* Speedlane Cache admin screens (v1.21.0, Midnight design). Everything is scoped to .slc-app. */
+
+/* This stylesheet only loads on the Speedlane screen, so the page behind the app can be dark too. */
+html, body, body #wpcontent, body #wpbody { background: #0f151d; }
+body #wpfooter, body #wpfooter a { color: #6f7c8f; }
+
+.slc-app {
+	--ink: #e6ecf4;
+	--muted: #93a0b3;
+	--faint: #6f7c8f;
+	--line: #263142;
+	--line-strong: #33425a;
+	--surface: #171f2b;
+	--wash: #0b1017;
+	--accent: #4fd1b0;
+	--accent-ink: #7ee3c8;
+	--accent-wash: #17302d;
+	--on-accent: #07201a;
+	--warn: #f0c060;
+	--warn-wash: #3b2f12;
+	--bad: #ff8a80;
+	--bad-wash: #3a1d1b;
+	--radius: 12px;
+	--radius-sm: 7px;
+	--font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+	--mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+
+	max-width: 100%;
+	margin: 20px 20px 40px 2px;
+	color: var(--ink);
+	color-scheme: dark;
+	font-family: var(--font);
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+/* Full-width layout: beat any theme/plugin admin CSS that caps .wrap */
+body #wpcontent .wrap.slc-app,
+body .wrap.slc-app {
+	width: auto !important;
+	max-width: none !important;
+}
+.slc-app .slc-shell,
+.slc-app .slc-main,
+.slc-app .slc-card,
+.slc-app .slc-top { width: 100%; max-width: none; }
+#wpbody-content, #wpbody-content > .wrap.slc-app { max-width: none !important; }
+
+.slc-app *, .slc-app *::before, .slc-app *::after { box-sizing: border-box; }
+.slc-app a { color: var(--accent-ink); }
+.slc-app :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; box-shadow: none; }
+.slc-app ::placeholder { color: var(--faint); }
+.slc-app select option { background: var(--surface); color: var(--ink); }
+
+/* WordPress notices (also the ones printed above the app).
+   The colour variables live on .slc-app, so a notice printed outside it had no
+   variables and fell back to WordPress's dark text on the dark page. Define
+   them here too, and set the colour on the text elements explicitly. */
+#wpbody-content .notice {
+	--ink: #e6ecf4;
+	--muted: #93a0b3;
+	--line: #263142;
+	--surface: #171f2b;
+	--accent-ink: #7ee3c8;
+	--warn: #f0c060;
+	--warn-wash: #3b2f12;
+	--bad: #ff8a80;
+	--bad-wash: #3a1d1b;
+	--accent: #4fd1b0;
+	--accent-wash: #17302d;
+	background: var(--surface);
+	color: var(--ink);
+	border-top-color: var(--line);
+	border-right-color: var(--line);
+	border-bottom-color: var(--line);
+	box-shadow: none;
+}
+#wpbody-content .notice p,
+#wpbody-content .notice li,
+#wpbody-content .notice strong,
+#wpbody-content .notice em,
+#wpbody-content .notice .notice-title { color: var(--ink); }
+#wpbody-content .notice a { color: var(--accent-ink); }
+#wpbody-content .notice code { background: rgba(255, 255, 255, .08); color: var(--ink); }
+#wpbody-content .notice-dismiss:before { color: var(--muted); }
+#wpbody-content .notice-warning { background: var(--warn-wash); border-left-color: var(--warn); }
+#wpbody-content .notice-error { background: var(--bad-wash); border-left-color: var(--bad); }
+#wpbody-content .notice-success { background: var(--accent-wash); border-left-color: var(--accent); }
+
+/* ---------- Top bar ---------- */
+
+.slc-top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 24px;
+	margin-bottom: 22px;
+}
+.slc-brand { display: flex; align-items: baseline; gap: 10px; }
+.slc-app .slc-brand h1 { margin: 0; padding: 0; font-size: 22px; font-weight: 650; letter-spacing: -0.01em; color: var(--ink); }
+.slc-version { color: var(--faint); font-size: 12.5px; }
+.slc-top-side { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+.slc-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	height: 34px;
+	padding: 0 14px 0 12px;
+	border-radius: 999px;
+	border: 1px solid var(--line);
+	background: var(--surface);
+	color: var(--ink);
+	font-weight: 600;
+	font-size: 13px;
+}
+.slc-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--faint); flex: none; }
+.is-ok > .slc-dot, .slc-dot.is-ok { background: var(--accent); }
+.is-warn > .slc-dot, .slc-dot.is-warn { background: var(--warn); }
+.is-bad > .slc-dot, .slc-dot.is-bad { background: var(--bad); }
+.is-off > .slc-dot, .slc-dot.is-info { background: var(--faint); }
+
+/* ---------- Shell ---------- */
+
+.slc-shell { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 32px; align-items: start; }
+
+.slc-nav { position: sticky; top: 44px; display: flex; flex-direction: column; gap: 2px; }
+.slc-nav-group { margin: 16px 0 4px 12px; color: var(--faint); font-size: 12px; font-weight: 600; }
+.slc-nav-group:first-child { margin-top: 0; }
+.slc-nav a {
+	display: block;
+	padding: 7px 12px;
+	border-left: 3px solid transparent;
+	border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+	color: var(--ink);
+	text-decoration: none;
+	font-weight: 500;
+}
+.slc-nav a:hover { background: var(--surface); color: var(--ink); }
+.slc-nav a[aria-current="page"] { border-left-color: var(--accent); background: var(--accent-wash); color: var(--accent-ink); font-weight: 650; }
+
+.slc-main { min-width: 0; max-width: 100%; }
+.slc-main > .wp-header-end { display: none; }
+.slc-main > .notice, .slc-main .notice { margin: 0 0 16px; border-radius: var(--radius-sm); }
+
+.slc-page-head { margin: 0 0 14px; }
+.slc-app .slc-page-head h2 { margin: 0 0 4px; padding: 0; font-size: 20px; font-weight: 650; color: var(--ink); }
+.slc-page-head p { margin: 0; color: var(--muted); max-width: 64ch; }
+
+/* ---------- Sections: flat, separated by a line ---------- */
+
+.slc-card {
+	margin: 0 0 8px;
+	background: transparent;
+	border: 0;
+	border-bottom: 1px solid var(--line);
+	border-radius: 0;
+}
+.slc-card-head { padding: 18px 0 0; }
+.slc-app .slc-card-head h3 { margin: 0; padding: 0; font-size: 15px; font-weight: 650; color: var(--ink); }
+.slc-card-head p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+.slc-card-body { padding: 4px 0 14px; }
+.slc-card-body.is-padded { padding-top: 14px; }
+
+/* ---------- Advanced fold ---------- */
+
+.slc-app .slc-simple-hide { display: none; }
+
+.slc-advanced { margin: 0 0 8px; border-bottom: 1px solid var(--line); }
+.slc-advanced > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; padding: 16px 0; cursor: pointer; list-style: none; }
+.slc-advanced > summary::-webkit-details-marker { display: none; }
+.slc-advanced > summary::before { content: "\25B8"; color: var(--accent-ink); }
+.slc-advanced[open] > summary::before { content: "\25BE"; }
+.slc-advanced-title { font-size: 15px; font-weight: 650; color: var(--ink); }
+.slc-advanced-count { padding: 1px 8px; border-radius: 4px; background: var(--accent-wash); color: var(--accent-ink); font-size: 12px; font-weight: 600; }
+.slc-advanced-list { flex-basis: 100%; color: var(--muted); font-size: 13px; }
+.slc-advanced > .slc-card { margin-left: 18px; }
+.slc-advanced > .slc-card:last-child { border-bottom: 0; }
+
+/* ---------- Setup in use (Overview) ---------- */
+
+.slc-setup { margin: 0 0 8px; border-bottom: 1px solid var(--line); }
+.slc-setup > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 16px 0; cursor: pointer; list-style: none; font-weight: 650; color: var(--ink); }
+.slc-setup > summary::-webkit-details-marker { display: none; }
+.slc-setup-change { color: var(--accent-ink); }
+.slc-setup-change::after { content: " \25BE"; }
+.slc-setup[open] .slc-setup-change::after { content: " \25B4"; }
+
+/* ---------- Settings rows ---------- */
+
+.slc-row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 6px 24px;
+	align-items: start;
+	padding: 14px 0;
+	border-top: 1px solid var(--line);
+}
+.slc-card-body > .slc-row:first-child { border-top: 0; }
+.slc-row.is-wide { grid-template-columns: minmax(0, 1fr); }
+.slc-row.is-wide .slc-row-control { grid-row: 2; }
+.slc-row[data-depends] { margin-left: 18px; padding-left: 16px; border-left: 2px solid var(--line); border-top-color: transparent; }
+.slc-row[data-depends].is-off:not(.is-revealed) { display: none; }
+.slc-row[data-depends].is-off.is-revealed { opacity: 0.6; }
+.slc-app .is-empty { display: none; }
+.slc-row[data-depends].is-off.is-revealed:focus-within, .slc-row[data-depends].is-off.is-revealed:hover { opacity: 1; }
+
+.slc-row-title { display: inline; font-weight: 600; color: var(--ink); cursor: pointer; }
+.slc-row-help { margin: 2px 0 0; max-width: 100%; color: var(--muted); font-size: 13px; }
+.slc-tag {
+	display: inline-block;
+	margin-left: 8px;
+	padding: 1px 8px;
+	border-radius: 4px;
+	background: var(--warn-wash);
+	color: var(--warn);
+	font-size: 12px;
+	font-weight: 600;
+	vertical-align: 1px;
+}
+.slc-more { margin-top: 4px; max-width: 100%; font-size: 13px; }
+.slc-more summary { display: inline-block; cursor: pointer; color: var(--accent-ink); font-weight: 600; list-style: none; }
+.slc-more summary::-webkit-details-marker { display: none; }
+.slc-more summary::after { content: " \25BE"; }
+.slc-more[open] summary::after { content: " \25B4"; }
+.slc-more p { margin: 4px 0 0; color: var(--muted); }
+
+.slc-row-control { display: flex; align-items: center; min-height: 26px; }
+.slc-row-control textarea {
+	width: 100%;
+	max-width: 100%;
+	min-height: 76px;
+	padding: 9px 12px;
+	border: 1px solid var(--line-strong);
+	border-radius: var(--radius-sm);
+	background: var(--wash);
+	color: var(--ink);
+	font-family: var(--mono);
+	font-size: 12.5px;
+	line-height: 1.6;
+	resize: vertical;
+}
+.slc-row-control textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); outline: none; }
+.slc-app input[type="number"], .slc-app input[type="text"], .slc-app input[type="url"], .slc-app input[type="password"], .slc-app select {
+	height: 34px;
+	min-height: 34px;
+	padding: 0 10px;
+	border: 1px solid var(--line-strong);
+	border-radius: var(--radius-sm);
+	background: var(--surface);
+	color: var(--ink);
+	font-size: 14px;
+	box-shadow: none;
+}
+.slc-app input[type="number"] { width: 92px; }
+.slc-app input[type="number"]:focus, .slc-app input[type="text"]:focus, .slc-app input[type="url"]:focus, .slc-app input[type="password"]:focus, .slc-app select:focus { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); outline: none; }
+.slc-app input[type="checkbox"], .slc-app input[type="radio"] { background: var(--wash); border-color: var(--line-strong); }
+
+/* Ticked boxes: solid accent fill with a contrasting tick, so they stand apart from empty ones. */
+.slc-app input[type="checkbox"]:checked { background: var(--accent); border-color: var(--accent); }
+.slc-app input[type="checkbox"]:checked::before { content: "" !important; display: block; float: none; width: 30% !important; height: 60% !important; margin: 0 !important; padding: 0; position: absolute; top: 45%; left: 50%; border: solid var(--on-accent); border-width: 0 2px 2px 0; background: none; -webkit-mask: none; mask: none; transform: translate(-50%, -50%) rotate(45deg); }
+.slc-app input[type="checkbox"]:checked { position: relative; }
+.slc-app input[type="checkbox"]:disabled { opacity: 0.45; }
+.slc-app .slc-switch input[type="checkbox"]:checked { position: absolute; opacity: 0; }
+
+.slc-presets { margin: 8px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+
+/* Toggle switch */
+.slc-switch { position: relative; display: inline-block; width: 40px; height: 22px; flex: none; }
+.slc-app .slc-switch input[type="checkbox"] { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.slc-switch-ui { position: absolute; inset: 0; border-radius: 999px; background: var(--line-strong); transition: background 0.15s; }
+.slc-switch-ui::after {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: #cdd6e2;
+	transition: transform 0.15s, background 0.15s;
+}
+.slc-switch input:checked + .slc-switch-ui { background: var(--accent); }
+.slc-switch input:checked + .slc-switch-ui::after { transform: translateX(18px); background: #0b1219; }
+.slc-switch input:focus-visible + .slc-switch-ui { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Save bar ---------- */
+
+.slc-savebar {
+	position: sticky;
+	bottom: 12px;
+	z-index: 5;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 14px;
+	margin-top: 8px;
+	padding: 12px 16px;
+	border: 1px solid var(--line-strong);
+	border-radius: var(--radius);
+	background: var(--surface);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+.slc-savebar-msg { flex: 1 1 260px; color: var(--muted); font-size: 13px; }
+.slc-savebar-msg strong { display: none; color: var(--ink); margin-right: 6px; }
+.slc-savebar .slc-discard { display: none; }
+.slc-savebar.is-dirty { border-color: var(--accent); }
+.slc-savebar.is-dirty .slc-savebar-msg strong { display: inline; }
+.slc-savebar.is-dirty .slc-discard { display: inline-block; }
+
+/* ---------- Buttons ---------- */
+
+.wp-core-ui .slc-app .button, .wp-core-ui .slc-app .button-secondary {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 34px;
+	min-height: 34px;
+	padding: 0 14px;
+	border: 1px solid var(--line-strong);
+	border-radius: var(--radius-sm);
+	background: var(--surface);
+	color: var(--ink);
+	font-size: 13.5px;
+	font-weight: 600;
+	line-height: 1;
+	white-space: nowrap;
+	text-decoration: none;
+	box-shadow: none;
+	cursor: pointer;
+}
+.wp-core-ui .slc-app .button:hover { border-color: var(--accent); background: var(--wash); color: var(--ink); }
+.wp-core-ui .slc-app .button-primary { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.wp-core-ui .slc-app .button-primary:hover { border-color: var(--accent-ink); background: var(--accent-ink); color: var(--on-accent); }
+.wp-core-ui .slc-app .button[disabled], .wp-core-ui .slc-app .button:disabled { opacity: 0.45; cursor: default; background: var(--surface); color: var(--muted); border-color: var(--line); }
+.wp-core-ui .slc-app .button-small { height: 28px; min-height: 28px; padding: 0 10px; font-size: 12.5px; }
+.wp-core-ui .slc-app .button.is-danger { border-color: #6b2e2a; color: var(--bad); }
+.wp-core-ui .slc-app .button.is-danger:hover { border-color: var(--bad); background: var(--bad-wash); }
+.wp-core-ui .slc-app .button-link { color: var(--accent-ink); text-decoration: underline; }
+
+/* ---------- Overview ---------- */
+
+.slc-hero { padding: 4px 0 8px; }
+.slc-hero-state { display: flex; align-items: center; gap: 10px; margin: 0; }
+.slc-app .slc-hero h2 { margin: 0; padding: 0; font-size: 20px; font-weight: 650; color: var(--ink); }
+.slc-hero-state .slc-dot { width: 12px; height: 12px; }
+.slc-hero p { margin: 6px 0 0; max-width: 62ch; color: var(--muted); }
+
+.slc-lanes { margin: 20px 0 0; display: grid; gap: 10px; }
+.slc-lane { display: grid; grid-template-columns: 138px minmax(0, 1fr); align-items: center; gap: 12px; }
+.slc-lane-name { font-size: 13px; font-weight: 600; color: var(--muted); }
+.slc-lane.is-active .slc-lane-name { color: var(--accent-ink); }
+.slc-track { display: flex; align-items: center; min-width: 0; max-width: 560px; }
+.slc-node {
+	flex: none;
+	padding: 3px 10px;
+	border: 1px solid var(--line-strong);
+	border-radius: var(--radius-sm);
+	background: var(--surface);
+	color: var(--muted);
+	font-size: 12.5px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+.slc-link { flex: 1 1 24px; min-width: 18px; height: 0; border-top: 2px dashed var(--line-strong); }
+.slc-lane.is-active .slc-node { border-color: var(--accent); background: var(--accent-wash); color: var(--accent-ink); }
+.slc-lane.is-active .slc-link { border-top: 2px solid var(--accent); }
+
+/* Stats are tiles */
+.slc-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin: 20px 0 20px; padding: 0; border: 0; }
+@media (max-width: 1180px) {
+	.slc-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.slc-stat, .slc-stat:first-child { margin: 0; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.slc-stat dt { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
+.slc-stat dd { margin: 0; font-size: 18px; font-weight: 650; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.slc-stat dd small { display: block; margin-top: 6px; color: var(--faint); font-size: 12.5px; font-weight: 500; line-height: 1.5; }
+
+.slc-issue { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 4px 12px; align-items: start; padding: 12px 0; border-top: 1px solid var(--line); }
+.slc-card-body > .slc-issue:first-child { border-top: 0; }
+.slc-issue .slc-dot { margin-top: 6px; }
+.slc-issue-title { font-weight: 600; }
+.slc-issue-text { margin: 0; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.slc-checks-all > summary { cursor: pointer; padding: 12px 0; color: var(--accent-ink); font-weight: 600; }
+.slc-checks-all[open] > summary { border-bottom: 1px solid var(--line); }
+.slc-checks-all .slc-card-body { padding-top: 0; }
+.slc-ok-line { display: flex; align-items: center; gap: 10px; margin: 0; padding: 16px 0; font-weight: 600; }
+
+.slc-action { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 4px 20px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.slc-card-body > .slc-action:first-child { border-top: 0; }
+.slc-action p { margin: 0; color: var(--muted); font-size: 13px; }
+
+.slc-code { display: flex; align-items: center; gap: 10px; margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--wash); }
+.slc-code code { flex: 1; min-width: 0; background: none; padding: 0; font-family: var(--mono); font-size: 12.5px; overflow-x: auto; white-space: nowrap; }
+.slc-note { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+
+/* ---------- Tools / database ---------- */
+
+.slc-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 16px; }
+.slc-cols > .slc-card { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.slc-cols > .slc-card .slc-card-head { padding: 16px 20px 0; }
+.slc-cols > .slc-card .slc-card-body { padding: 4px 20px 16px; }
+.slc-cols > .slc-card .slc-card-body.is-padded { padding-top: 14px; }
+.slc-card-body > p { margin: 0 0 12px; color: var(--muted); }
+.slc-card-body > p:last-child { margin-bottom: 0; }
+.slc-card-body textarea.large-text { width: 100%; font-family: var(--mono); font-size: 12.5px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--wash); color: var(--ink); padding: 9px 12px; }
+.slc-card-body details > summary { cursor: pointer; color: var(--accent-ink); font-weight: 600; margin: 10px 0 8px; }
+.slc-cmds { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.slc-cmds li { display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr); gap: 4px 16px; align-items: center; }
+.slc-cmds span { color: var(--muted); font-size: 13px; }
+.slc-howto-title { margin: 18px 0 8px; font-size: 14px; font-weight: 650; color: var(--ink); }
+.slc-howto-title:first-of-type { margin-top: 4px; }
+.slc-howto { margin: 0; padding-left: 22px; display: grid; gap: 10px; color: var(--muted); font-size: 13px; line-height: 1.6; max-width: 100%; }
+.slc-howto li { padding-left: 4px; }
+.slc-howto strong { color: var(--ink); }
+.slc-howto code, .slc-howto-note code { padding: 1px 6px; border-radius: 4px; background: var(--wash); font-size: 12.5px; word-break: break-all; }
+.slc-howto-note { color: var(--muted); font-size: 13px; }
+code.slc-block { display: block; padding: 10px 12px; border-radius: 6px; background: var(--wash); font-size: 12.5px; overflow-x: auto; white-space: pre-wrap; word-break: break-all; }
+.slc-app code { padding: 1px 6px; border-radius: 4px; background: var(--wash); color: var(--ink); font-family: var(--mono); font-size: 12.5px; }
+
+.slc-table { width: 100%; border-collapse: collapse; }
+.slc-table th, .slc-table td { padding: 10px 8px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; color: var(--ink); }
+.slc-table thead th { border-top: 0; color: var(--muted); font-size: 12.5px; font-weight: 600; }
+.slc-table td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.slc-table input[type="checkbox"] { margin: 3px 0 0; }
+.slc-table .slc-sub { display: block; color: var(--muted); font-size: 13px; }
+.slc-checklist { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px 16px; margin-top: 14px; }
+.slc-checklist label { display: flex; align-items: center; gap: 8px; }
+.slc-inline-actions { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-top: 14px; }
+.slc-inline-actions .slc-note { margin: 0; }
+
+/* ---------- Panels that keep their own markup (critical CSS, images, debug) ---------- */
+
+.slc-legacy { margin-top: 8px; }
+.slc-legacy hr { margin: 28px 0 0; border: 0; border-top: 1px solid var(--line); }
+.slc-app .slc-legacy h2 { margin: 24px 0 8px; padding: 0; font-size: 16px; font-weight: 650; color: var(--ink); }
+.slc-app .slc-legacy > h2:first-child, .slc-app .slc-legacy > hr + h2 { margin-top: 20px; }
+.slc-legacy p { max-width: 70ch; }
+.slc-legacy .description, .slc-app .description { color: var(--muted); font-size: 13px; }
+.slc-app .form-table th, .slc-app .form-table td { color: var(--ink); }
+.slc-legacy .widefat { max-width: none !important; width: 100%; border: 1px solid var(--line); border-radius: var(--radius); border-collapse: separate; border-spacing: 0; overflow: hidden; box-shadow: none; }
+.slc-legacy .widefat th, .slc-legacy .widefat td { padding: 10px 12px; border-top: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.slc-legacy .widefat tr:first-child > th, .slc-legacy .widefat tr:first-child > td, .slc-legacy .widefat thead th { border-top: 0; }
+.slc-legacy .widefat thead th { background: var(--wash); color: var(--muted); font-size: 12.5px; font-weight: 600; }
+.slc-legacy .widefat.striped > tbody > :nth-child(odd) > * { background: var(--wash); }
+.slc-legacy .widefat th { text-align: left; }
+.slc-legacy .widefat tbody th { font-weight: 600; }
+.slc-legacy pre { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--wash) !important; color: var(--ink); font-family: var(--mono); font-size: 12.5px; }
+.slc-legacy textarea.large-text { width: 100%; max-width: none; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--wash); color: var(--ink); font-family: var(--mono); font-size: 12.5px; }
+.slc-legacy form { max-width: none; }
+.slc-legacy .regular-text { max-width: 100%; }
+.slc-legacy .notice { border-radius: var(--radius-sm); }
+
+/* ---------- Settings import preview (Tools) ---------- */
+
+.slc-import-table .slc-group-row th { padding-top: 18px; border-top: 1px solid var(--line); color: var(--ink); font-size: 13px; font-weight: 650; }
+.slc-import-table .slc-group-row .button-link { margin-left: 10px; color: var(--accent-ink); font-size: 12.5px; font-weight: 500; text-decoration: none; }
+.slc-import-table .slc-group-row .button-link:hover { text-decoration: underline; }
+.slc-import-table td label { color: var(--ink); }
+.slc-import-table td:nth-child(3), .slc-import-table td:nth-child(4) { max-width: 260px; overflow-wrap: anywhere; color: var(--muted); }
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 960px) {
+	.slc-shell { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+	.slc-nav { position: static; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; gap: 4px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+	.slc-nav-group { display: none; }
+	.slc-nav a { flex: none; border-left: 0; border-bottom: 3px solid transparent; border-radius: 0; padding: 8px 12px; white-space: nowrap; }
+	.slc-nav a[aria-current="page"] { border-left: 0; border-bottom-color: var(--accent); background: transparent; }
+	.slc-main { max-width: none; }
+}
+@media (max-width: 640px) {
+	.slc-app { margin-right: 10px; }
+	.slc-lane { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+	.slc-track { flex-wrap: wrap; row-gap: 6px; }
+	.slc-row, .slc-row.is-wide { grid-template-columns: minmax(0, 1fr); }
+	.slc-row .slc-row-control { grid-row: auto; }
+	.slc-action { grid-template-columns: minmax(0, 1fr); }
+	.slc-cmds li { grid-template-columns: minmax(0, 1fr); }
+	.slc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.slc-issue { grid-template-columns: 14px minmax(0, 1fr); }
+	.slc-issue .button { grid-column: 2; justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.slc-app *, .slc-app *::before, .slc-app *::after { transition: none !important; }
+}
+
+/* Generated server rules (Nginx): scrolling code box with a copy button. */
+.slc-pre-wrap { position: relative; margin: 0 0 12px; }
+.slc-pre-wrap > .button { position: absolute; top: 8px; right: 8px; z-index: 1; }
+.slc-pre { margin: 0; padding: 12px 14px; max-height: 480px; overflow: auto; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--wash); color: var(--ink); font-family: var(--mono); font-size: 12.5px; line-height: 1.55; white-space: pre; tab-size: 4; }
+.slc-list { margin: 0 0 0 18px; list-style: disc; }
+.slc-list li { margin: 0 0 6px; }
+
+
+/* =====================================================================
+   v1.21.0 Midnight redesign: filled cards, pill navigation, logo, tiles
+   ===================================================================== */
+
+.slc-top { padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+.slc-brand { align-items: center; gap: 12px; }
+.slc-logo { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--accent); color: var(--on-accent); font-size: 19px; line-height: 1; flex: none; }
+.slc-logo svg { display: block; width: 20px; height: 20px; }
+.slc-pill { height: 30px; padding: 0 12px 0 10px; font-size: 12.5px; background: var(--accent-wash); border-color: transparent; color: var(--accent-ink); }
+.slc-pill.is-warn { background: var(--warn-wash); color: var(--warn); }
+.slc-pill.is-bad { background: var(--bad-wash); color: var(--bad); }
+.slc-pill.is-off { background: var(--surface); color: var(--muted); }
+.slc-pill .slc-dot { background: currentColor; }
+
+.slc-shell { grid-template-columns: 216px minmax(0, 1fr); gap: 28px; }
+.slc-nav-group { margin: 18px 0 5px 12px; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.slc-nav a { border-left: 0; border-radius: 9px; padding: 8px 12px; color: var(--muted); }
+.slc-nav a:hover { background: var(--surface); color: var(--ink); }
+.slc-nav a[aria-current="page"] { background: var(--accent-wash); color: var(--accent-ink); }
+
+.slc-app .slc-page-head h2 { font-size: 24px; letter-spacing: -.015em; }
+.slc-page-head { margin-bottom: 18px; }
+
+.slc-card { margin: 0 0 16px; padding: 0 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.slc-card-head { padding: 18px 0 0; }
+.slc-card-body { padding: 6px 0 14px; }
+.slc-cols > .slc-card { padding: 0; }
+.slc-checks-all { padding: 0 20px; }
+.slc-card > .slc-card-body > .slc-row:last-child { padding-bottom: 6px; }
+.slc-app input[type="number"], .slc-app input[type="text"], .slc-app input[type="url"], .slc-app input[type="password"], .slc-app select, .slc-row-control textarea { background: var(--wash); }
+
+.slc-savebar { background: #223044; border-color: var(--line-strong); border-radius: 14px; }
+.slc-savebar-msg { color: #b4c0d0; }
+
+.slc-stat, .slc-stat:first-child { padding: 18px 20px; border-radius: 14px; }
+.slc-stat dd { font-size: 24px; letter-spacing: -.02em; }
+
+/* ---------- Badges, segmented filter, progress ---------- */
+.slc-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 650; white-space: nowrap; background: var(--accent-wash); color: var(--accent-ink); }
+.slc-badge.is-warn { background: var(--warn-wash); color: var(--warn); }
+.slc-badge.is-off { background: #263142; color: var(--muted); }
+
+.slc-seg { display: inline-flex; margin: 10px 0 14px; border: 1px solid var(--line-strong); border-radius: 10px; overflow: hidden; }
+.slc-seg button { margin: 0; padding: 7px 16px; border: 0; background: transparent; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; }
+.slc-seg button + button { border-left: 1px solid var(--line-strong); }
+.slc-seg button:hover { color: var(--ink); }
+.slc-seg button.is-on { background: var(--accent-wash); color: var(--accent-ink); }
+
+.slc-progress { height: 8px; margin: 12px 0 16px; border-radius: 999px; background: #263142; overflow: hidden; }
+.slc-progress > i { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--accent); transition: width .3s; }
+.slc-support { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 4px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 13px; }
+.slc-support b { color: var(--ink); font-weight: 600; }
+.slc-support .is-yes { color: var(--accent-ink); }
+.slc-support .slc-why { display: block; font-size: 12px; font-weight: 400; margin-top: 2px; max-width: 520px; }
+.slc-support .is-no { color: var(--bad); }
+.slc-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0 0; }
+.slc-msg { min-height: 1.5em; margin: 12px 0 0; font-weight: 600; }
+
+.slc-imglist { overflow-x: auto; }
+.slc-imglist .slc-table { min-width: 620px; }
+.slc-imglist .slc-table td { vertical-align: middle; }
+.slc-imglist .slc-table tbody tr:hover { background: rgba(255, 255, 255, .02); }
+.slc-thumb { display: block; width: 44px; height: 44px; border-radius: 8px; object-fit: cover; background: var(--wash); }
+.slc-pager { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0 6px; color: var(--muted); font-size: 13px; }
+
+/* Per-URL statistics: the plain-English line under each address. */
+.slc-hint { display: flex; align-items: flex-start; gap: 7px; margin-top: 5px; color: var(--muted); font-size: 12.5px; line-height: 1.4; word-break: normal; overflow-wrap: break-word; }
+.slc-hint .slc-dot { width: 8px; height: 8px; margin-top: 5px; }
+
+/* Cache size card (1.26.0) */
+.slc-usage-total { font-size: 28px; font-weight: 650; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.slc-usage-total small { display: block; margin-top: 2px; color: var(--faint); font-size: 12.5px; font-weight: 500; }
+.slc-usage-bar { display: flex; height: 12px; margin: 14px 0 12px; border-radius: 6px; overflow: hidden; background: var(--wash); border: 1px solid var(--line); }
+.slc-usage-seg { display: block; min-width: 3px; height: 100%; }
+.slc-usage-seg.is-0, .slc-usage-dot.is-0 { background: #4fd1b0; }
+.slc-usage-seg.is-1, .slc-usage-dot.is-1 { background: #6aa8ff; }
+.slc-usage-seg.is-2, .slc-usage-dot.is-2 { background: #f0c060; }
+.slc-usage-seg.is-3, .slc-usage-dot.is-3 { background: #ff8a80; }
+.slc-usage-seg.is-4, .slc-usage-dot.is-4 { background: #b794f6; }
+.slc-usage-seg.is-5, .slc-usage-dot.is-5 { background: #f78fb3; }
+.slc-usage-seg.is-6, .slc-usage-dot.is-6 { background: #7ee3c8; }
+.slc-usage-seg.is-7, .slc-usage-dot.is-7 { background: #6f7c8f; }
+.slc-usage-list { margin: 0 0 4px; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2px 28px; }
+.slc-usage-list li { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.slc-usage-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.slc-usage-name { flex: 1; color: var(--muted); }
+.slc-usage-val { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.slc-usage-val small { display: block; color: var(--faint); font-size: 12px; font-weight: 500; }
+.slc-usage-stats { margin-bottom: 12px; }
+
+
+/* ---------- Simple / Advanced switch (menu) ---------- */
+.slc-viewswitch { margin: 0 0 14px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.slc-viewswitch-label { display: block; margin: 0 0 8px; color: var(--faint); font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.slc-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 3px; border-radius: 9px; background: var(--wash); }
+.slc-nav .slc-seg a { display: block; padding: 6px 8px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; text-align: center; }
+.slc-nav .slc-seg a:hover { background: var(--surface); color: var(--ink); }
+.slc-nav .slc-seg a.is-active { background: var(--accent-wash); color: var(--accent-ink); }
+.slc-viewswitch p { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+/* ---------- Quick setup (Overview) ---------- */
+.slc-quick-now { margin: 4px 0 14px; color: var(--muted); font-size: 13px; }
+.slc-quick-site { margin: 0 0 8px; font-size: 12px; font-weight: 600; color: var(--accent, #0f766e); }
+.slc-quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.slc-quick-opt { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--wash); }
+.slc-quick-opt.is-featured { border-color: var(--accent); }
+.slc-quick-opt.is-current { border-color: var(--accent); background: var(--accent-wash); }
+.slc-quick-opt h4 { margin: 0; font-size: 16px; font-weight: 650; color: var(--ink); }
+.slc-quick-tag { align-self: flex-start; padding: 1px 9px; border-radius: 999px; background: var(--accent-wash); color: var(--accent-ink); font-size: 12px; font-weight: 650; }
+.slc-quick-opt > p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.slc-quick-opt ul { flex: 1; margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; line-height: 1.55; list-style: disc; }
+.slc-quick-opt .button { align-self: flex-start; margin-top: 6px; }
+.slc-quick-opt .button[aria-disabled="true"] { opacity: .7; pointer-events: none; }
+.slc-quick-undo { margin: 14px 0 0; color: var(--muted); font-size: 13px; }
+.slc-quick-undo .button { margin-right: 8px; }
+@media (max-width: 960px) {
+	.slc-viewswitch { flex: none; display: flex; align-items: center; gap: 8px; margin: 0; padding: 4px 8px; }
+	.slc-viewswitch-label, .slc-viewswitch p { display: none; }
+}
+
+/* Beginner help: "?" on dashboard tiles, dotted hover words, greyed-out tiles for features that are off. */
+.slc-term, .slc-q { position: relative; cursor: help; }
+.slc-term { border-bottom: 1px dotted var(--faint); }
+.slc-q { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; margin-left: 4px; border: 1px solid var(--line-strong); border-radius: 50%; color: var(--muted); font-size: 11px; font-weight: 650; line-height: 1; vertical-align: 1px; }
+.slc-q:hover, .slc-q:focus, .slc-term:focus { color: var(--ink); border-color: var(--accent); outline: none; }
+.slc-term:focus { border-bottom-style: solid; }
+.slc-term[data-tip]::after, .slc-q[data-tip]::after {
+	content: attr(data-tip);
+	position: absolute; z-index: 50; top: calc(100% + 8px); left: 50%;
+	width: max-content; max-width: 260px; padding: 9px 11px;
+	border-radius: 8px; background: var(--ink); color: #0f151d;
+	font-size: 12.5px; font-weight: 500; line-height: 1.45; text-align: left; white-space: normal; text-transform: none; letter-spacing: 0;
+	box-shadow: 0 6px 20px rgba(0, 0, 0, .45);
+	transform: translateX(-50%); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .12s ease;
+}
+.slc-q[data-tip]::after { left: auto; right: -8px; transform: none; }
+.slc-term:hover::after, .slc-term:focus::after, .slc-q:hover::after, .slc-q:focus::after { opacity: 1; visibility: visible; }
+.slc-stat.is-off { background: transparent; border-style: dashed; }
+.slc-stat.is-off dt, .slc-stat.is-off dd, .slc-stat.is-off dd small { color: var(--faint); }
+.slc-stat.is-off dd { font-weight: 500; }
+@media (prefers-reduced-motion: reduce) { .slc-term[data-tip]::after, .slc-q[data-tip]::after { transition: none; } }
+
+/* Settings search */
+.slc-search { position: relative; margin: 0 0 18px; }
+.slc-search .slc-search-input {
+	width: 100%; box-sizing: border-box; min-height: 44px; padding: 10px 40px 10px 40px;
+	border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface) no-repeat 14px 50%;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2393a0b3' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+	color: var(--ink); font-size: 14px; box-shadow: none;
+}
+.slc-search .slc-search-input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-wash); }
+.slc-search-key { position: absolute; top: 12px; right: 12px; min-width: 20px; padding: 1px 6px; border: 1px solid var(--line-strong); border-radius: 5px; color: var(--faint); font-size: 12px; line-height: 18px; text-align: center; pointer-events: none; }
+.slc-search-list { position: absolute; z-index: 60; top: calc(100% + 6px); left: 0; right: 0; max-height: 60vh; margin: 0; padding: 6px; overflow-y: auto; list-style: none; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); box-shadow: 0 12px 32px rgba(0, 0, 0, .5); }
+.slc-search-list li { display: block; margin: 0; padding: 9px 12px; border-radius: 8px; cursor: pointer; }
+.slc-search-list li.is-active, .slc-search-list li:hover { background: var(--accent-wash); }
+.slc-search-list strong { display: block; color: var(--ink); font-size: 14px; font-weight: 600; }
+.slc-search-where { display: block; margin-top: 2px; color: var(--accent); font-size: 12px; }
+.slc-search-help { display: block; margin-top: 3px; color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+.slc-search-none { margin: 8px 4px 0; color: var(--muted); font-size: 13px; }
+.slc-row.is-found { animation: slc-found 2.6s ease-out; border-radius: 10px; }
+@keyframes slc-found { 0%, 35% { background: var(--accent-wash); box-shadow: 0 0 0 3px var(--accent); } 100% { background: transparent; box-shadow: 0 0 0 3px transparent; } }
+@media (prefers-reduced-motion: reduce) { .slc-row.is-found { animation: none; background: var(--accent-wash); box-shadow: 0 0 0 3px var(--accent); } }
+@media (max-width: 782px) { .slc-search-key { display: none; } }
+
+/* Next-step card on the Overview */
+.slc-next { border-color: var(--accent); background: linear-gradient(135deg, var(--accent-wash), var(--surface) 70%); }
+.slc-next-body { padding: 18px 0; }
+.slc-next-badge { display: inline-block; margin-bottom: 8px; padding: 2px 10px; border-radius: 999px; background: var(--accent); color: #0b1017; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.slc-next-badge.is-done { background: var(--line-strong); color: var(--ink); }
+.slc-next h3 { margin: 0 0 6px; font-size: 18px; }
+.slc-next p { margin: 0 0 14px; color: var(--muted); font-size: 14px; line-height: 1.55; max-width: 62ch; }
+.slc-next-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.slc-next-skip, .slc-next-more { color: var(--muted); font-size: 13px; }
+.slc-next-more { color: var(--faint); }
+
+/* =====================================================================
+   v1.29.1 contrast fix: WordPress core paints links, selects, buttons and
+   headings in dark blue/grey (also on :hover, :focus and :active). On this
+   dark page that text vanished. Everything below pins the light colours.
+   ===================================================================== */
+
+/* Headings: WordPress colours h1-h6 dark grey. */
+.slc-app h1, .slc-app h2, .slc-app h3, .slc-app h4, .slc-app h5, .slc-app h6,
+.slc-app .slc-next h3, .slc-app .slc-legacy h3, .slc-app .slc-legacy h4 { color: var(--ink); }
+.slc-app label, .slc-app legend, .slc-app th, .slc-app td, .slc-app li, .slc-app dd { color: inherit; }
+.slc-app .slc-legacy label, .slc-app .slc-legacy li, .slc-app .slc-legacy td, .slc-app .slc-legacy th, .slc-app .slc-legacy p, .slc-app .slc-legacy em, .slc-app .slc-legacy strong { color: var(--ink); }
+.slc-app .slc-legacy .description, .slc-app .slc-legacy p.description, .slc-app .slc-legacy .description em, .slc-app .slc-legacy .description strong { color: var(--muted); }
+
+/* Links: normal, hover, focus, active and visited all stay light. */
+.slc-app a, .slc-app a:visited { color: var(--accent-ink); }
+.slc-app a:hover, .slc-app a:focus, .slc-app a:active { color: var(--ink); }
+.slc-app a.slc-next-skip, .slc-app a.slc-next-skip:visited { color: var(--muted); }
+.slc-app a.slc-next-skip:hover, .slc-app a.slc-next-skip:focus, .slc-app a.slc-next-skip:active { color: var(--accent-ink); }
+.slc-app .slc-next-more { color: var(--muted); }
+.slc-nav a, .slc-nav a:visited { color: var(--muted); }
+.slc-nav a:hover, .slc-nav a:focus, .slc-nav a:active { background: var(--surface); color: var(--ink); }
+.slc-nav a[aria-current="page"], .slc-nav a[aria-current="page"]:hover, .slc-nav a[aria-current="page"]:focus { background: var(--accent-wash); color: var(--accent-ink); }
+.slc-nav .slc-seg a, .slc-nav .slc-seg a:visited { color: var(--muted); }
+.slc-nav .slc-seg a:hover, .slc-nav .slc-seg a:focus { background: var(--surface); color: var(--ink); }
+.slc-nav .slc-seg a.is-active, .slc-nav .slc-seg a.is-active:hover, .slc-nav .slc-seg a.is-active:focus { background: var(--accent-wash); color: var(--accent-ink); }
+
+/* Buttons (including <a class="button">): every state. */
+.wp-core-ui .slc-app .button,
+.wp-core-ui .slc-app .button-secondary,
+.wp-core-ui .slc-app a.button,
+.wp-core-ui .slc-app a.button:visited { background: var(--surface); border-color: var(--line-strong); color: var(--ink); }
+.wp-core-ui .slc-app .button:hover,
+.wp-core-ui .slc-app .button:focus,
+.wp-core-ui .slc-app .button:active,
+.wp-core-ui .slc-app a.button:hover,
+.wp-core-ui .slc-app a.button:focus,
+.wp-core-ui .slc-app a.button:active { background: var(--wash); border-color: var(--accent); color: var(--ink); box-shadow: none; }
+.wp-core-ui .slc-app .button-primary,
+.wp-core-ui .slc-app a.button-primary,
+.wp-core-ui .slc-app a.button-primary:visited { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.wp-core-ui .slc-app .button-primary:hover,
+.wp-core-ui .slc-app .button-primary:focus,
+.wp-core-ui .slc-app .button-primary:active,
+.wp-core-ui .slc-app a.button-primary:hover,
+.wp-core-ui .slc-app a.button-primary:focus,
+.wp-core-ui .slc-app a.button-primary:active { background: var(--accent-ink); border-color: var(--accent-ink); color: var(--on-accent); box-shadow: none; }
+.wp-core-ui .slc-app .button.is-danger, .wp-core-ui .slc-app .button.is-danger:visited { color: var(--bad); border-color: #6b2e2a; }
+.wp-core-ui .slc-app .button.is-danger:hover, .wp-core-ui .slc-app .button.is-danger:focus { color: var(--bad); border-color: var(--bad); background: var(--bad-wash); }
+/* WordPress forces light grey disabled buttons with !important. */
+.wp-core-ui .slc-app .button[disabled], .wp-core-ui .slc-app .button:disabled, .wp-core-ui .slc-app .button.disabled,
+.wp-core-ui .slc-app .button-secondary[disabled], .wp-core-ui .slc-app .button-secondary:disabled {
+	background: var(--surface) !important; border-color: var(--line) !important; color: var(--muted) !important; opacity: .55; box-shadow: none !important; text-shadow: none !important;
+}
+.wp-core-ui .slc-app .button-primary[disabled], .wp-core-ui .slc-app .button-primary:disabled, .wp-core-ui .slc-app .button-primary.disabled {
+	background: var(--accent-wash) !important; border-color: var(--line) !important; color: var(--accent-ink) !important; opacity: .55; box-shadow: none !important; text-shadow: none !important;
+}
+
+/* Text-style buttons ("Generate" / "Delete" in the CSS tables). */
+.wp-core-ui .slc-app .button-link, .wp-core-ui .slc-app button.button-link { color: var(--accent-ink); background: none; border: 0; }
+.wp-core-ui .slc-app .button-link:hover, .wp-core-ui .slc-app .button-link:focus, .wp-core-ui .slc-app .button-link:active,
+.wp-core-ui .slc-app button.button-link:hover, .wp-core-ui .slc-app button.button-link:focus { color: var(--ink); background: none; box-shadow: none; }
+.wp-core-ui .slc-app .button-link[data-act="del"], .wp-core-ui .slc-app .button-link[data-act="del"]:visited { color: var(--bad); }
+.wp-core-ui .slc-app .button-link[data-act="del"]:hover, .wp-core-ui .slc-app .button-link[data-act="del"]:focus { color: #ffb3ab; }
+.wp-core-ui .slc-app .button-link[disabled], .wp-core-ui .slc-app .button-link:disabled { color: var(--faint); }
+
+/* Form fields: WordPress turns text and select colour dark blue on hover/focus. */
+.slc-app input[type="number"], .slc-app input[type="text"], .slc-app input[type="url"], .slc-app input[type="password"],
+.slc-app input[type="search"], .slc-app input[type="email"], .slc-app select, .slc-app textarea { color: var(--ink); }
+.slc-app input[type="number"]:hover, .slc-app input[type="text"]:hover, .slc-app input[type="url"]:hover, .slc-app input[type="password"]:hover,
+.slc-app input[type="search"]:hover, .slc-app input[type="email"]:hover, .slc-app select:hover, .slc-app textarea:hover,
+.slc-app input[type="number"]:focus, .slc-app input[type="text"]:focus, .slc-app input[type="url"]:focus, .slc-app input[type="password"]:focus,
+.slc-app input[type="search"]:focus, .slc-app input[type="email"]:focus, .slc-app select:focus, .slc-app textarea:focus,
+.slc-app select:active { color: var(--ink); }
+.slc-app input[readonly], .slc-app textarea[readonly], .slc-app input:disabled, .slc-app select:disabled, .slc-app textarea:disabled { color: var(--muted); background: var(--wash); }
+.slc-app select { background-color: var(--wash); }
+.slc-app select option, .slc-app select optgroup { background: var(--surface); color: var(--ink); }
+.slc-app select option:checked, .slc-app select option:hover { background: var(--accent-wash); color: var(--ink); }
+
+/* Tables: hover rows, striped rows and links inside them. */
+.slc-app .widefat tbody tr:hover > *, .slc-app .slc-table tbody tr:hover > * { color: var(--ink); }
+.slc-app .widefat tbody tr:hover > td, .slc-app .widefat tbody tr:hover > th { background: #1d2735; }
+.slc-app .widefat a, .slc-app .slc-table a { color: var(--accent-ink); }
+.slc-app .widefat a:hover, .slc-app .slc-table a:hover { color: var(--ink); }
+.slc-app pre, .slc-app .slc-legacy pre { background: var(--wash) !important; color: var(--ink) !important; }
+
+/* Hover words and "?" tips, segmented filter, search results: keep both text and bubble readable. */
+.slc-term:hover, .slc-term:focus { color: inherit; }
+.slc-term[data-tip]::after, .slc-q[data-tip]::after { background: #e6ecf4; color: #0f151d; }
+.slc-seg button:hover { color: var(--ink); background: var(--surface); }
+.slc-seg button.is-on, .slc-seg button.is-on:hover { background: var(--accent-wash); color: var(--accent-ink); }
+.slc-search-list li:hover strong, .slc-search-list li.is-active strong { color: var(--ink); }
+.slc-search-list li:hover .slc-search-help, .slc-search-list li.is-active .slc-search-help { color: var(--muted); }
+.slc-search-list li:hover .slc-search-where, .slc-search-list li.is-active .slc-search-where { color: var(--accent-ink); }
+.slc-quick-opt:hover h4 { color: var(--ink); }
+.slc-quick-opt .button[aria-disabled="true"] { opacity: .7; }
+
+/* Radio dots: WordPress draws them in a dark blue. */
+.slc-app input[type="radio"]:checked::before { background-color: var(--accent); }
+
+/* =====================================================================
+   v1.29.2 utility classes. These replace every style="" attribute that
+   used to sit in the PHP views, so colours only ever come from the
+   variables at the top of this file. Do not put colours in PHP or JS:
+   add a class here instead (tools/check-admin-styles.php enforces it).
+   ===================================================================== */
+
+/* Layout helpers */
+.slc-scroll-x { overflow-x: auto; }
+.slc-break { word-break: break-all; }
+.slc-nowrap { white-space: nowrap; }
+.slc-table th.num { text-align: right; }
+.slc-form-inline { display: inline; }
+.slc-form-inline-block { display: inline-block; margin: 0 6px 6px 0; }
+.slc-maxw-800 { max-width: 800px; }
+.slc-maxw-900 { max-width: 900px; }
+.slc-w-24 { width: 24px; } .slc-w-28 { width: 28px; } .slc-w-36 { width: 36px; } .slc-w-60 { width: 60px; }
+.slc-w-80 { width: 80px; } .slc-w-130 { width: 130px; } .slc-w-150 { width: 150px; } .slc-w-160 { width: 160px; }
+.slc-w-170 { width: 170px; } .slc-w-210 { width: 210px; } .slc-w-260 { width: 260px; }
+.slc-w-420 { width: 420px; max-width: 100%; }
+.slc-mt-6 { margin-top: 6px; } .slc-mt-12 { margin-top: 12px; } .slc-mb-4 { margin-bottom: 4px; }
+.slc-mx-8 { margin-left: 8px; margin-right: 8px; } .slc-my-12 { margin-top: 12px; margin-bottom: 12px; }
+
+/* Status line written by the generate/convert scripts (JS adds .is-bad on errors) */
+.slc-progress-line { min-height: 1.5em; font-weight: 600; }
+.slc-progress-line.is-bad, .slc-msg.is-bad { color: var(--bad); }
+
+/* Status marks and dots in the Debug tab */
+.slc-ico { font-weight: 700; }
+.slc-ico.is-ok { color: var(--accent); }
+.slc-ico.is-bad { color: var(--bad); }
+.slc-ico.is-warn { color: var(--warn); }
+.slc-ico.is-info, .slc-ico.is-off { color: var(--faint); }
+
+/* Code boxes in the Debug tab */
+.slc-pre-cell { margin: 0; max-height: 260px; overflow: auto; white-space: pre-wrap; }
+.slc-pre-log { max-width: 900px; padding: 8px; white-space: pre-wrap; }
+
+
+/* =====================================================================
+   v1.38.0 Calm Console: light theme, on by default.
+   Switch back to the dark Midnight look with:
+   add_filter( 'slc_admin_theme', function () { return 'midnight'; } );
+   Everything below is scoped to .slc-calm, so Midnight is untouched.
+   ===================================================================== */
+
+html:has(.slc-calm), body:has(.slc-calm), body:has(.slc-calm) #wpcontent, body:has(.slc-calm) #wpbody { background: #f6f7f9; }
+body:has(.slc-calm) #wpfooter, body:has(.slc-calm) #wpfooter a { color: #5c6b80; }
+
+.slc-app.slc-calm,
+body:has(.slc-calm) #wpbody-content .notice {
+	--ink: #16202e;
+	--muted: #46546a;
+	--faint: #5c6b80;
+	--line: #e3e7ed;
+	--line-strong: #c9d1dc;
+	--surface: #ffffff;
+	--wash: #f6f7f9;
+	--accent: #1f5fe0;
+	--accent-ink: #1347a6;
+	--accent-wash: #e8f0fe;
+	--on-accent: #ffffff;
+	--warn: #8a5a00;
+	--warn-wash: #fff4db;
+	--bad: #b42318;
+	--bad-wash: #fdecea;
+}
+.slc-app.slc-calm { color-scheme: light; }
+body:has(.slc-calm) #wpbody-content .notice code { background: rgba(22, 32, 46, .07); }
+
+/* Top bar and navigation */
+.slc-calm .slc-top { padding: 14px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.slc-calm .slc-logo { color: #fff; }
+.slc-calm .slc-pill.is-ok { background: #ddf5e6; color: #0b5b2b; }
+.slc-calm .is-ok > .slc-dot, .slc-calm .slc-dot.is-ok { background: #1e8e4e; }
+.slc-calm .slc-nav a { border-left: 0; border-radius: 8px; padding: 9px 12px; color: var(--muted); }
+.slc-calm .slc-nav a:hover { background: var(--wash); color: var(--ink); }
+.slc-calm .slc-nav a[aria-current="page"], .slc-calm .slc-nav a[aria-current="page"]:hover, .slc-calm .slc-nav a[aria-current="page"]:focus { background: var(--accent-wash); color: var(--accent-ink); font-weight: 650; }
+@media (min-width: 961px) {
+	.slc-calm .slc-nav { padding: 14px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+}
+
+/* Cards, overview, stats */
+.slc-calm .slc-card { border-radius: 16px; box-shadow: 0 1px 2px rgba(22, 32, 46, .04); }
+.slc-calm .slc-hero h2 { font-size: 26px; }
+.slc-calm .slc-stat dd { font-size: 26px; }
+.slc-calm .slc-stat dd small { font-size: 12.5px; }
+.slc-calm .slc-badge.is-off, .slc-calm .slc-progress { background: var(--line); }
+.slc-calm .slc-imglist .slc-table tbody tr:hover { background: rgba(22, 32, 46, .03); }
+.slc-calm .widefat tbody tr:hover > td, .slc-calm .widefat tbody tr:hover > th { background: #f0f3f8; }
+.slc-calm .slc-next-badge { color: #fff; }
+
+/* Switch, save bar, buttons */
+.slc-calm .slc-switch-ui { background: #7c8a9d; }
+.slc-calm .slc-switch-ui::after, .slc-calm .slc-switch input:checked + .slc-switch-ui::after { background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .3); }
+.slc-calm .slc-savebar { background: var(--surface); border-radius: 16px; box-shadow: 0 8px 24px rgba(22, 32, 46, .14); }
+.slc-calm .slc-savebar-msg { color: var(--muted); }
+.wp-core-ui .slc-calm .button.is-danger, .wp-core-ui .slc-calm .button.is-danger:visited { border-color: #f1b5ae; }
+.wp-core-ui .slc-calm .button-link[data-act="del"]:hover, .wp-core-ui .slc-calm .button-link[data-act="del"]:focus { color: #b42318; }
+.wp-core-ui .slc-calm .button { min-height: 36px; height: 36px; }
+
+/* Tooltips stay dark on the light page */
+.slc-calm .slc-term[data-tip]::after, .slc-calm .slc-q[data-tip]::after { background: #16202e; color: #fff; }
+
+/* v1.38.1 Descriptions use the full width of the card (they were capped at 800px / 70ch / 62ch). */
+.slc-app .description,
+.slc-app .slc-legacy p,
+.slc-app .slc-hero p,
+.slc-app .slc-note { max-width: none; }
+
+/* Real visitors, month by month (Dashboard, 1.43.2) */
+
+/* Test tab: "How Speedlane works" and the "How it was tested" proof under each result. */
+.slc-how { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 0 0 16px; }
+.slc-how-col { padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--wash); }
+.slc-how-col.is-good { border-color: var(--accent); background: var(--accent-wash); }
+.slc-how-col h4 { margin: 0 0 6px; font-size: 14px; font-weight: 650; color: var(--ink); }
+.slc-how-col p { margin: 0; color: var(--muted); }
+.slc-how-col.is-good p { color: var(--ink); }
+.slc-how-steps { margin: 0 0 12px; padding-left: 22px; color: var(--muted); }
+.slc-how-steps li { margin: 0 0 8px; max-width: 80ch; }
+.slc-how-steps strong { color: var(--ink); }
+.slc-proof { margin: 8px 0 0; }
+.slc-proof > summary { cursor: pointer; color: var(--accent-ink); font-weight: 600; font-size: 13px; }
+.slc-proof p { margin: 8px 0 0; color: var(--muted); max-width: 70ch; }
+.slc-proof .slc-proof-title { color: var(--ink); font-weight: 650; }
+.slc-proof ul { margin: 6px 0 0; padding: 10px 12px 10px 28px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--wash); color: var(--ink); font-family: var(--mono); font-size: 12px; overflow-wrap: anywhere; }
+.slc-proof li { margin: 0 0 4px; }
+.slc-proof .slc-pre-log { margin: 6px 0 0; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--wash); color: var(--ink); font-family: var(--mono); font-size: 12px; overflow-x: auto; }
+.slc-proof .slc-how-steps { margin: 8px 0 12px; }
+.slc-card-body > .slc-proof { margin: 0 0 8px; }
+.slc-card-body > .slc-proof > summary { font-size: 14px; margin: 6px 0; }
+.slc-proof .slc-rules { margin: 6px 0 10px; padding: 0; list-style: none; display: grid; gap: 6px; border: 0; background: none; font-family: inherit; font-size: 13px; color: var(--muted); }
+.slc-proof .slc-rules li { margin: 0; }
+.slc-proof .slc-rules .slc-pill { margin-right: 6px; }
+
+/* Test tab: per-row button, last runs, Fix it, action row. Colours come from the dot and button classes above. */
+.slc-row-actions { margin: 8px 0 0; }
+.slc-hist { display: flex; align-items: center; gap: 4px; margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+.slc-hist > span:first-child { margin-right: 4px; }
+.slc-hist .slc-dot { width: 10px; height: 10px; }
+.slc-fix { margin: 8px 0 0; }
+.slc-trial { margin: 10px 0 0; padding: 2px 0 2px 12px; border-left: 3px solid var(--muted); }
+.slc-trial p { margin: 6px 0; }
+.slc-trial-ask { margin: 10px 0 0; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.slc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 0; }
+.slc-table tr:target { background: var(--accent-wash); }
+
+/* v1.67.1 A note with no command beside it uses the full width (it was held in the 250px label column). */
+.slc-app .slc-cmds li > span:only-child { grid-column: 1 / -1; }
+
+/* v1.67.2 Test tab: the How steps and proof text use the full width (they were capped at 80ch / 70ch). */
+.slc-app .slc-how-steps li,
+.slc-app .slc-proof p { max-width: none; }
+
+/* v1.67.3 Images tab filters: one row of three (they picked up the two-column grid of the menu's view switch). */
+.slc-app #slc-img-filters { display: inline-flex; flex-wrap: wrap; max-width: 100%; gap: 4px; }
+
+/* v1.73.1 Test tab: tests are grouped, one line each, and the proof opens on click. */
+.slc-tests { margin: 4px 0 0; }
+.slc-ttools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 14px 0 12px; }
+.slc-tfilter { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.slc-app .slc-tchip { margin: 0; padding: 5px 12px; border: 1px solid var(--line-strong); border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.slc-app .slc-tchip b { margin-left: 4px; color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.slc-app .slc-tchip:hover { background: var(--wash); color: var(--ink); }
+.slc-app .slc-tchip.is-on, .slc-app .slc-tchip.is-on:hover { border-color: transparent; background: var(--accent-wash); color: var(--accent-ink); }
+.slc-app .slc-tchip.is-on b { color: inherit; }
+.slc-ttools-end { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.slc-app .slc-tgroup { margin: 0 0 10px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.slc-app .slc-tgroup > summary { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: 0; padding: 11px 14px; background: var(--wash); color: var(--ink); font-weight: 650; cursor: pointer; list-style: none; }
+.slc-app .slc-tgroup > summary::-webkit-details-marker, .slc-app .slc-trow > summary::-webkit-details-marker { display: none; }
+.slc-app .slc-tgroup > summary::before, .slc-app .slc-trow > summary::before { content: ""; flex: none; width: 7px; height: 7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform .15s; }
+.slc-app .slc-tgroup[open] > summary::before, .slc-app .slc-trow[open] > summary::before { transform: rotate(45deg); }
+.slc-tgroup-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.slc-tcount { padding: 2px 9px; border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 600; }
+.slc-tcount.is-ok { background: var(--accent-wash); color: var(--accent-ink); }
+.slc-tcount.is-warn { background: var(--warn-wash); color: var(--warn); }
+.slc-tcount.is-bad { background: var(--bad-wash); color: var(--bad); }
+
+.slc-app .slc-trow { border-top: 1px solid var(--line); }
+.slc-app .slc-trow > summary { display: grid; grid-template-columns: 12px minmax(170px, 1.1fr) 96px minmax(0, 2.4fr) 80px auto; align-items: center; gap: 10px; min-height: 44px; margin: 0; padding: 7px 14px; color: var(--ink); font-weight: 400; cursor: pointer; list-style: none; }
+.slc-app .slc-trow > summary:hover { background: var(--wash); }
+.slc-trow-name { color: var(--ink); font-weight: 600; }
+.slc-trow-msg { overflow: hidden; color: var(--muted); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.slc-trow-when { color: var(--faint); font-size: 12px; text-align: right; white-space: nowrap; }
+.slc-trow .slc-pill { justify-self: start; height: 24px; padding: 0 10px 0 8px; font-size: 12px; }
+.slc-trow.is-skip .slc-trow-name { color: var(--muted); font-weight: 500; }
+.slc-trow-body { padding: 2px 14px 14px 36px; }
+.slc-trow-body > p { margin: 6px 0 0; }
+.slc-trow-body .slc-hist { margin: 8px 0 0; }
+.slc-app .slc-trow:target { background: var(--accent-wash); }
+.slc-app .slc-trow[hidden], .slc-app .slc-tgroup[hidden], .slc-app .slc-tempty[hidden] { display: none; }
+.slc-tempty { margin: 12px 0 0; color: var(--muted); }
+@media (max-width: 782px) {
+	.slc-app .slc-trow > summary { grid-template-columns: 12px 1fr auto auto; }
+	.slc-app .slc-trow .slc-trow-msg { grid-column: 2 / -1; grid-row: 2; white-space: normal; }
+	.slc-app .slc-trow .slc-trow-when { display: none; }
+	.slc-trow-body { padding-left: 14px; }
+}
+
+/* v1.80.8 Test tab: "How Speedlane works" kept to a readable width, with evenly spaced headings and fold-out rows. */
+.slc-explain { max-width: 960px; }
+.slc-explain .slc-howto-title, .slc-explain .slc-howto-title:first-of-type { margin: 24px 0 10px; }
+.slc-explain .slc-how-steps { margin-bottom: 0; line-height: 1.6; }
+.slc-explain > .slc-proof { margin: 0 0 8px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.slc-explain > .slc-proof > summary { padding: 10px 0; }
+.slc-explain > .slc-proof[open] { padding-bottom: 12px; }
+.slc-explain > .slc-proof p { line-height: 1.6; }
+.slc-explain > .slc-note { margin-top: 20px; }
+
+/* v1.80.9 Test tab: "For technical users" list reads as normal text, not as the monospace proof list. */
+.slc-explain .slc-proof ul.slc-tech { margin: 0; padding: 0 0 0 18px; border: 0; background: none; font-family: inherit; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.slc-explain .slc-tech li { margin: 0 0 8px; }
+.slc-explain .slc-tech strong { color: var(--ink); }
+
+/* v1.80.10 Test tab: the examples under "Separate copies" sit as a plain nested list. */
+.slc-explain .slc-proof ul.slc-tech ul { margin: 6px 0 0; padding: 0 0 0 18px; border: 0; background: none; font-family: inherit; font-size: 13px; color: var(--muted); list-style: disc; }
+.slc-explain .slc-tech ul li { margin: 0 0 4px; }
+
+/* v1.80.12 Test tab: the top of "How Speedlane works" shows both paths as steps, then the features as rows. */
+.slc-explain { max-width: 1100px; }
+.slc-explain .slc-compare { margin-bottom: 0; }
+.slc-explain .slc-compare .slc-how-col { padding: 18px 20px; }
+.slc-explain .slc-path { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 0; margin: 10px 0 12px; padding: 0; list-style: none; }
+.slc-explain .slc-path li { display: flex; align-items: center; margin: 0; font-size: 12.5px; font-weight: 600; color: var(--ink); }
+.slc-explain .slc-path li:not(:last-child)::after { content: "\2192"; margin: 0 8px; color: var(--muted); font-weight: 400; }
+.slc-explain .slc-feats { margin: 0; border: 1px solid var(--line); border-radius: var(--radius); }
+.slc-explain .slc-feats > div { display: grid; grid-template-columns: 220px 1fr; gap: 4px 20px; padding: 13px 20px; }
+.slc-explain .slc-feats > div + div { border-top: 1px solid var(--line); }
+.slc-explain .slc-feats dt { margin: 0; font-weight: 650; color: var(--ink); }
+.slc-explain .slc-feats dd { margin: 0; line-height: 1.6; color: var(--muted); }
+@media (max-width: 700px) {
+	.slc-explain .slc-feats > div { grid-template-columns: 1fr; }
+}
+
+/* Result legend on the Test tab (1.80.21) */
+.slc-legend { margin: 12px 0 0; padding: 0; list-style: none; font-size: 13px; line-height: 1.6; }
+.slc-legend li { margin: 8px 0; }
+
+/* v1.80.24 Test tab redesign: a summary on top, three tabs, and the single checks as a grid of small boxes. */
+.slc-tpage { display: grid; gap: 16px; min-width: 0; }
+
+.slc-tsum { display: grid; gap: 16px; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.slc-tsum-main { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
+.slc-app .slc-tsum-title { display: flex; align-items: center; gap: 10px; margin: 0; padding: 0; font-size: 20px; font-weight: 650; letter-spacing: -.01em; color: var(--ink); }
+.slc-tsum-title .slc-dot { width: 12px; height: 12px; }
+.slc-tsum-text p { margin: 4px 0 0; color: var(--muted); }
+.slc-tsum .slc-actions { margin: 0; }
+.slc-tsum .slc-actions .slc-check-foot { margin: 0; padding: 0; }
+
+/* One mark per test: the whole suite at a glance. Each mark opens its row. */
+.slc-strip { display: flex; flex-wrap: wrap; gap: 3px; }
+.slc-app a.slc-tick { display: block; width: 11px; height: 24px; border-radius: 3px; background: var(--line-strong); }
+.slc-app a.slc-tick.is-ok { background: var(--accent); }
+.slc-app a.slc-tick.is-warn { background: var(--warn); }
+.slc-app a.slc-tick.is-bad { background: var(--bad); }
+.slc-app a.slc-tick:hover { box-shadow: 0 0 0 2px var(--ink); }
+.slc-calm a.slc-tick.is-ok { background: #1e8e4e; }
+.slc-tsum .slc-tfilter { padding-top: 14px; border-top: 1px solid var(--line); }
+
+.slc-ttabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.slc-app .slc-ttab { flex: none; margin: 0 0 -1px; padding: 10px 16px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; }
+.slc-app .slc-ttab:hover { color: var(--ink); }
+.slc-app .slc-ttab.is-on { border-bottom-color: var(--accent); color: var(--ink); }
+.slc-ttab-n { margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--wash); color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.slc-app .slc-ttab.is-on .slc-ttab-n { background: var(--accent-wash); color: var(--accent-ink); }
+
+.slc-tpanel { display: block; min-width: 0; }
+.slc-tpanel[hidden] { display: none; }
+.slc-tpanel > .slc-card:last-child { margin-bottom: 0; }
+.slc-tintro { margin: 0 0 12px; color: var(--muted); max-width: 80ch; }
+.slc-tpanel .slc-ttools { margin: 0 0 12px; align-items: flex-start; }
+.slc-tlegend { flex: 1 1 320px; margin: 0; }
+.slc-tlegend .slc-legend { display: grid; gap: 10px; margin: 10px 0 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--wash); }
+.slc-tlegend .slc-legend li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 4px 14px; align-items: start; margin: 0; color: var(--muted); }
+.slc-tnotes { margin: 14px 0 0; }
+.slc-tnotes > p { max-width: 80ch; }
+
+.slc-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; align-items: stretch; }
+.slc-check { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.slc-check.is-wide { grid-column: 1 / -1; }
+.slc-app .slc-check-head h4 { margin: 0; padding: 0; font-size: 15px; font-weight: 650; color: var(--ink); }
+.slc-check-head p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+.slc-check-result { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.slc-check .slc-check-msg { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.slc-check .slc-proof { margin: 0; }
+.slc-check-foot { margin-top: auto; padding-top: 2px; }
+.slc-check.is-wide .slc-legacy { margin-top: 12px; }
+
+@media (max-width: 782px) {
+	.slc-tsum { padding: 16px; }
+	.slc-tsum-main { align-items: flex-start; }
+	.slc-app a.slc-tick { width: 10px; height: 20px; }
+	.slc-app .slc-ttab { padding: 10px 12px; }
+	.slc-tlegend .slc-legend li { grid-template-columns: 1fr; }
+	.slc-checks { grid-template-columns: 1fr; }
+}
+
+/* ---- Test > How it works (includes/views/guide.php). Colours come from the theme variables only. */
+.slc-guide-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+.slc-guide-chip { display: inline-block; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--accent-ink); font-size: 12.5px; text-decoration: none; }
+.slc-guide-chip:hover, .slc-guide-chip:focus { border-color: var(--accent); color: var(--ink); }
+.slc-guide-sec { scroll-margin-top: 48px; }
+.slc-guide .slc-guide-p { margin: 0 0 12px; color: var(--muted); line-height: 1.65; max-width: 90ch; }
+.slc-guide .slc-guide-note { margin: 10px 0 12px; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--accent-wash); color: var(--ink); max-width: 90ch; }
+.slc-guide .slc-guide-list { margin: 0 0 12px 18px; padding: 0; line-height: 1.6; color: var(--muted); }
+.slc-guide .slc-guide-list li { margin: 0 0 6px; max-width: 90ch; }
+.slc-guide .slc-guide-list strong { color: var(--ink); }
+.slc-guide code { font-family: var(--mono); font-size: 12px; overflow-wrap: anywhere; }
+.slc-guide-table { margin: 0 0 14px; overflow-x: auto; }
+.slc-guide-table .slc-table th, .slc-guide-table .slc-table td { font-size: 13px; line-height: 1.5; color: var(--muted); }
+.slc-guide-table .slc-table thead th { color: var(--ink); white-space: nowrap; }
+.slc-guide-table .slc-table th.slc-guide-key { color: var(--ink); font-weight: 600; min-width: 140px; }
+.slc-guide-code { margin: 10px 0 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--wash); overflow: hidden; }
+.slc-guide-code figcaption { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; padding: 6px 12px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+.slc-guide-code figcaption code { color: var(--accent-ink); }
+.slc-guide-code pre { margin: 0; padding: 10px 12px; overflow-x: auto; color: var(--ink); font-family: var(--mono); font-size: 12px; line-height: 1.55; tab-size: 4; white-space: pre; }
+.slc-guide-pre { white-space: pre; overflow-x: auto; max-width: 100%; }
+.slc-guide .slc-proof { margin: 0 0 8px; }
+.slc-guide details.slc-proof details.slc-proof { margin-left: 0; }
+
+/* 1.80.25: plain-words sections (story flow, risk pills, nav labels). */
+.slc-guide-nav { align-items: center; }
+.slc-guide-navlabel { flex-basis: 100%; margin: 6px 0 0; color: var(--faint); font-size: 11.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.slc-guide-navlabel:first-child { margin-top: 0; }
+.slc-guide .slc-flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 0 0 14px; padding: 0; list-style: none; counter-reset: slcflow; }
+.slc-guide .slc-flow-step { position: relative; margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--wash); counter-increment: slcflow; }
+.slc-guide .slc-flow-step::before { content: counter(slcflow); display: inline-block; width: 20px; height: 20px; margin-right: 6px; border-radius: 50%; background: var(--accent-wash); color: var(--accent-ink); font-size: 12px; font-weight: 600; line-height: 20px; text-align: center; }
+.slc-guide .slc-flow-step strong { color: var(--ink); }
+.slc-guide .slc-flow-step span { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.slc-guide .slc-flow-step.is-ok { border-left: 3px solid var(--accent); }
+.slc-guide .slc-flow-step.is-warn { border-left: 3px solid var(--warn); }
+.slc-guide-table .slc-pill { height: 24px; padding: 0 10px 0 8px; font-size: 12px; white-space: nowrap; }
+
+/* 1.80.27: search box on Test > How it works. Live dropdown (reuses .slc-search-list); the picked place flashes. */
+.slc-guide-searchbar { margin: 0 0 14px; }
+.slc-guide-searchbar .slc-search-list { max-height: 70vh; }
+.slc-guide-sec.is-gfound, .slc-guide .is-gfound { animation: slc-found 2.6s ease-out; border-radius: 10px; }
+@media (prefers-reduced-motion: reduce) { .slc-guide-sec.is-gfound, .slc-guide .is-gfound { animation: none; background: var(--accent-wash); box-shadow: 0 0 0 3px var(--accent); } }
+
+/* v1.80.34 Test > How it works: full width, the parts of the script fold out one by one, rows with the term on the left. */
+.slc-explain.slc-guide { max-width: none; }
+.slc-guide .slc-guide-p, .slc-guide .slc-guide-note, .slc-guide .slc-guide-list li { max-width: none; }
+.slc-guide .slc-guide-p { font-size: 13.5px; line-height: 1.7; }
+.slc-guide .slc-gwhy { padding: 10px 14px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius-sm); background: var(--accent-wash); color: var(--ink); }
+.slc-guide .slc-gwhy strong { color: var(--accent-ink); }
+
+.slc-gparts { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px; margin: 0 0 12px; }
+.slc-gparts-link { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); font-size: 12.5px; line-height: 1.35; text-decoration: none; }
+.slc-gparts-link:hover, .slc-gparts-link:focus { border-color: var(--accent); background: var(--accent-wash); color: var(--ink); }
+.slc-gparts-no, .slc-gpart-no { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding: 0 4px; box-sizing: border-box; border-radius: 999px; background: var(--accent-wash); color: var(--accent-ink); font-size: 12px; font-weight: 650; }
+.slc-gparts-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+
+.slc-gpart { margin: 0 0 8px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); scroll-margin-top: 48px; }
+.slc-gpart > summary { display: flex; align-items: center; gap: 10px; padding: 10px 14px; cursor: pointer; list-style: none; }
+.slc-gpart > summary::-webkit-details-marker { display: none; }
+.slc-gpart > summary::after { content: ""; flex: 0 0 auto; margin: 0 4px 3px auto; width: 7px; height: 7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .15s; }
+.slc-gpart[open] > summary::after { margin-bottom: 0; margin-top: 4px; transform: rotate(-135deg); }
+.slc-gpart[open] > summary { border-bottom: 1px solid var(--line); }
+.slc-gpart > summary:hover { background: var(--wash); }
+.slc-gpart > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.slc-explain .slc-gpart > summary .slc-howto-title, .slc-explain .slc-gpart > summary .slc-howto-title:first-of-type { margin: 0; font-size: 14.5px; }
+.slc-gpart-body { padding: 14px 16px 6px; }
+.slc-gpart-body .slc-howto-title, .slc-explain .slc-gpart-body .slc-howto-title:first-of-type { margin: 22px 0 10px; padding-left: 10px; border-left: 3px solid var(--accent); font-size: 13.5px; }
+.slc-explain .slc-gpart-body > .slc-howto-title:first-child { margin-top: 0; }
+
+.slc-explain.slc-guide ul.slc-gl, .slc-explain.slc-guide ol.slc-gl { display: grid; margin: 0 0 14px; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; background: none; }
+.slc-guide .slc-gl > li { display: grid; grid-template-columns: minmax(150px, 26%) 1fr; gap: 4px 16px; margin: 0; padding: 9px 14px; color: var(--muted); line-height: 1.6; }
+.slc-guide .slc-gl > li + li { border-top: 1px solid var(--line); }
+.slc-guide .slc-gl > li:nth-child(even) { background: var(--wash); }
+.slc-guide .slc-gl .slc-gl-t { color: var(--ink); font-weight: 600; }
+.slc-guide .slc-gl > li.is-plain { display: block; }
+.slc-guide .slc-gsteps { counter-reset: slcstep; }
+.slc-guide .slc-gsteps > li { counter-increment: slcstep; grid-template-columns: 26px minmax(150px, 24%) 1fr; align-items: start; }
+.slc-guide .slc-gsteps > li::before { content: counter(slcstep); display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent-wash); color: var(--accent-ink); font-size: 12px; font-weight: 650; }
+.slc-guide .slc-gsteps > li.is-plain { display: grid; grid-template-columns: 26px 1fr; }
+
+.slc-guide-table { margin: 0 0 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
+.slc-guide-table .slc-table { width: 100%; margin: 0; border: 0; }
+.slc-guide-table .slc-table th, .slc-guide-table .slc-table td { padding: 9px 14px; text-align: left; vertical-align: top; line-height: 1.6; }
+.slc-guide-table .slc-table thead th { border-bottom: 1px solid var(--line); background: var(--wash); font-size: 12px; letter-spacing: .03em; text-transform: uppercase; }
+.slc-guide-table .slc-table tbody tr + tr > * { border-top: 1px solid var(--line); }
+.slc-guide-table .slc-table tbody tr:nth-child(even) > * { background: var(--wash); }
+.slc-guide-table .slc-table th.slc-guide-key { width: 22%; min-width: 150px; }
+
+@media (max-width: 782px) {
+	.slc-guide .slc-gl > li { grid-template-columns: 1fr; }
+	.slc-guide .slc-gsteps > li { grid-template-columns: 26px 1fr; }
+	.slc-guide .slc-gsteps > li .slc-gl-d { grid-column: 2; }
+	.slc-gparts { grid-template-columns: 1fr; }
+}
