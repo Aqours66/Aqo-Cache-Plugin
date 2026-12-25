@@ -1,0 +1,12 @@
+{
+	"name": "imagint/speedlane-cache",
+	"description": "Speedlane Cache for WordPress (Apache page cache and performance plugin).",
+	"type": "wordpress-plugin",
+	"license": "GPL-2.0-or-later",
+	"require-dev": {
+		"phpunit/phpunit": "^9.6"
+	},
+	"scripts": {
+		"test": "phpunit"
+	}
+}
